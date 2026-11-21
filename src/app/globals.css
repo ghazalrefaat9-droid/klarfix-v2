@@ -71,22 +71,15 @@ textarea {
   .klarfix-bell-shake { animation: none; }
 }
 
-/* Hero scroll arrows: slow 3px wave, fade runs from the small to the large chevron */
-@keyframes kf-wave-move {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
+/* Hero scroll arrows: gentle bounce + soft pulse; hidden after the first scroll (.scrolled) */
+@keyframes kf-scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(6px); opacity: 0.6; }
 }
-@keyframes kf-wave-top {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.6; }
-}
-@keyframes kf-wave-bottom {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 0.9; }
-}
-.kf-wave { animation: kf-wave-move 3.5s ease-in-out infinite; }
-.kf-wave-top { animation: kf-wave-top 3.5s ease-in-out infinite; }
-.kf-wave-bottom { animation: kf-wave-bottom 3.5s ease-in-out 0.4s infinite both; }
+.kf-scroll-arrows { animation: kf-scroll-bounce 1.8s ease-in-out infinite; }
+.kf-scroll-cue { transition: opacity 0.4s ease; }
+.kf-scroll-cue.scrolled { opacity: 0; pointer-events: none; }
+.kf-scroll-cue.scrolled .kf-scroll-arrows { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .kf-wave, .kf-wave-top, .kf-wave-bottom { animation: none; }
+  .kf-scroll-arrows { animation: none; }
 }

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { useEffect, useState } from 'react'
 import { ArrowRight, CalendarCheck, CalendarX, Check, FileText, ReceiptEuro, Send, ShieldCheck } from 'lucide-react'
 import { useLang } from '@/components/LanguageProvider'
 import AlleReinigungsartenCompact from '@/components/AlleReinigungsartenCompact'
@@ -94,7 +95,7 @@ function PointedChevron({ width, height, className }: { width: number; height: n
     <svg width={width} height={height} viewBox="-2 -2 24 14" preserveAspectRatio="none" className={className} fill="none">
       <path
         d="M 0 0 L 10 10 L 20 0"
-        stroke="#D18A4A"
+        stroke="#C97A2E"
         strokeWidth={1.6}
         strokeLinejoin="miter"
         strokeLinecap="round"
@@ -110,6 +111,18 @@ export default function HomePage() {
   const split = heroTitle.indexOf('. ')
   const heroA = split === -1 ? heroTitle : heroTitle.slice(0, split + 1)
   const heroB = split === -1 ? '' : heroTitle.slice(split + 2)
+
+  // Hide the scroll cue for good once the visitor has scrolled down.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    if (scrolled) return
+    const onScroll = () => {
+      if (window.scrollY > 10) setScrolled(true)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [scrolled])
 
   return (
     <main>
@@ -169,11 +182,13 @@ export default function HomePage() {
             document.getElementById('leistungen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }}
           aria-label={t('Scrollen zum Mehr', 'مرّر للمزيد', 'Scroll for more')}
-          className="mx-auto mt-3 flex w-fit items-center justify-center p-5"
+          className={`kf-scroll-cue mx-auto mt-3 flex w-fit items-center justify-center p-5${scrolled ? ' scrolled' : ''}`}
+          aria-hidden={scrolled || undefined}
+          tabIndex={scrolled ? -1 : undefined}
         >
-          <span className="kf-wave flex flex-col items-center gap-1" aria-hidden="true">
-            <PointedChevron width={14} height={10} className="kf-wave-top opacity-55" />
-            <PointedChevron width={24} height={14} className="kf-wave-bottom opacity-85" />
+          <span className="kf-scroll-arrows flex flex-col items-center gap-1" aria-hidden="true">
+            <PointedChevron width={14} height={10} className="opacity-55" />
+            <PointedChevron width={24} height={14} className="opacity-85" />
           </span>
         </a>
       </section>
