@@ -23,6 +23,7 @@ import {
   Trash2,
   User,
   Users,
+  Wallet,
   X,
   type LucideIcon,
 } from 'lucide-react'
@@ -33,6 +34,8 @@ import RequestPhotos, { splitPhotos } from '@/components/admin/RequestPhotos'
 import PartnerOffersModal, { PartnerOffersButton } from '@/components/admin/PartnerOffers'
 import AdminNotifications from '@/components/admin/AdminNotifications'
 import MediaApproval from '@/components/admin/MediaApproval'
+import JobVerificationDetails from '@/components/admin/JobVerificationDetails'
+import PayoutsList from '@/components/admin/PayoutsList'
 import { BackButton, LogoutButton } from '@/components/DashboardNav'
 import RequestsChart from '@/components/admin/RequestsChart'
 import { DashboardIcon } from '@/components/IconBadge'
@@ -86,7 +89,7 @@ type Request = {
 
 type PartnerOption = { id: string; company_name: string }
 
-type Tab = 'start' | 'requests' | 'partners' | 'media' | 'stats'
+type Tab = 'start' | 'requests' | 'partners' | 'media' | 'stats' | 'payouts'
 
 const STATUS: Record<string, { label: string; className: string }> = {
   new: { label: 'Neu', className: 'bg-[#F2E7E0] text-[#A65F33]' },
@@ -94,7 +97,8 @@ const STATUS: Record<string, { label: string; className: string }> = {
   offer_sent: { label: 'Angebot gesendet', className: 'bg-[#EDE9FE] text-[#5B21B6]' },
   offer_accepted: { label: 'Bestätigt', className: 'bg-[#DCFCE7] text-[#166534]' },
   offer_rejected: { label: 'Angebot abgelehnt', className: 'bg-[#FEE2E2] text-[#991B1B]' },
-  done: { label: 'Erledigt', className: 'bg-[#F5F5F0] text-[#4B5563]' },
+  in_progress: { label: 'Partner vor Ort', className: 'bg-[#DBEAFE] text-[#1E40AF]' },
+  done: { label: 'Abgeschlossen', className: 'bg-[#F5F5F0] text-[#4B5563]' },
 }
 
 const formatEuro = (v: number | null) =>
@@ -435,6 +439,7 @@ export default function AdminDashboardPage() {
                 badgeColor="#E85D5D"
               />
               <QuickAction icon={BarChart3} label="Stats" color="#2E9E5B" subtitle="Anfragen im Zeitverlauf" onClick={() => setTab('stats')} />
+              <QuickAction icon={Wallet} label="Auszahlungen" color="#166534" subtitle="Brutto · Provision · Netto" onClick={() => setTab('payouts')} />
               {/* One trash for both: deleted requests and deleted partners (/admin/trash shows both sections). */}
               <QuickAction
                 icon={Trash2}
@@ -566,6 +571,16 @@ export default function AdminDashboardPage() {
           {tab === 'media' && <MediaApproval onChanged={loadData} />}
 
           {tab === 'stats' && <RequestsChart requests={requests} />}
+
+          {tab === 'payouts' && (
+            <PayoutsList
+              onOpenRequest={(id) => {
+                const r = requests.find((x) => x.id === id)
+                if (r) openRequest(r)
+                else setMessage('Diese Anfrage ist nicht mehr vorhanden.')
+              }}
+            />
+          )}
         </section>
 
         <button
@@ -624,6 +639,16 @@ export default function AdminDashboardPage() {
                   <RequestPhotos photos={splitPhotos(detailRequest.message).photos} />
                 </div>
               </section>
+              {['offer_accepted', 'assigned', 'in_progress', 'done'].includes(detailRequest.status) && (
+                <section>
+                  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
+                    Verifizierung (GPS · Timer · Code · Unterschrift) / التحقق
+                  </h3>
+                  <div className="rounded-[16px] bg-[#FFFFFF] p-4">
+                    <JobVerificationDetails requestId={detailRequest.id} />
+                  </div>
+                </section>
+              )}
             </div>
           </DetailModal>
         )}

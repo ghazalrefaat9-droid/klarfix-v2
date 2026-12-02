@@ -1,4 +1,5 @@
 import { after, NextResponse } from 'next/server'
+import { randomUUID } from 'crypto'
 import { supabase } from '@/lib/supabaseServer'
 import { LEADS_TABLE } from '@/lib/supabase'
 import { loadAdmin } from '@/lib/adminAuth'
@@ -8,6 +9,8 @@ import { REINIGUNGSARTEN } from '@/lib/services'
 import { ANREDEN, buildFullName } from '@/lib/leads'
 import { cityFromAddress } from '@/lib/requests'
 import { cleanPhotoPaths, deleteExpiredLeadPhotos, signLeadPhotos } from '@/lib/leadPhotosServer'
+import { createVerification } from '@/lib/jobVerification'
+import { sendBookingCode } from '@/lib/jobMail'
 
 const str = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
@@ -237,7 +240,9 @@ export async function POST(request: Request) {
   }
 
   // Leads table for lead tracking; requests table keeps the admin/partner dashboards working.
+  const requestId = randomUUID()
   const requestData: Record<string, unknown> = {
+    id: requestId,
     customer_name: lead.fullName,
     customer_email: lead.email,
     customer_phone: lead.phone,
@@ -287,8 +292,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Anfrage konnte nicht gespeichert werden.' }, { status: 500 })
   }
 
-  // Runs after the response is sent, so the customer doesn't wait for email/WhatsApp.
-  after(() => Promise.all([notifyAdmin(lead), cleanupPhotos()]))
+  // 4-digit completion code: only the customer gets it (response for the thank-you page + email).
+  // Without job_verification.sql it is created later, when the partner checks in ("Ich bin da").
+  const code = requestResult.error
+    ? null
+    : await createVerification(requestId).catch((err) => {
+        console.error('Completion code creation failed:', err)
+        return null
+      })
 
-  return NextResponse.json({ ok: true })
+  // Runs after the response is sent, so the customer doesn't wait for email/WhatsApp.
+  after(() =>
+    Promise.all([
+      notifyAdmin(lead),
+      cleanupPhotos(),
+      code
+        ? sendBookingCode({ to: lead.email, name: lead.fullName, service: lead.serviceLabel, code }).catch((err) =>
+            console.error('Booking code email failed', err),
+          )
+        : null,
+    ]),
+  )
+
+  return NextResponse.json({ ok: true, code })
 }

@@ -21,7 +21,7 @@ const RANGES: { key: Range; unit: Unit; count: number }[] = [
 
 // Same status groups as the former stat cards (Anfragen gesamt / Offene Anfragen / In Bearbeitung).
 const OPEN = new Set(['new', 'offer_rejected'])
-const WORKING = new Set(['assigned', 'offer_sent', 'offer_accepted'])
+const WORKING = new Set(['assigned', 'offer_sent', 'offer_accepted', 'in_progress'])
 
 export type ChartMetric = {
   key: string

@@ -5,6 +5,7 @@ import { readJson } from '@/lib/partnerAdmin'
 import { sendPartnerOfferToAdmin } from '@/lib/offerMail'
 import { OPEN_STATUSES, REQUEST_COLUMNS, inPartnerRegion, parseOffer, requestLocation, toPartnerView, type RequestRow } from '@/lib/requests'
 import { loadPendingOffer } from '@/lib/partnerOffers'
+import { loadJobs } from '@/lib/jobVerification'
 import { siteUrl } from '@/lib/siteUrl'
 
 const isUuid = (v: string) => /^[0-9a-f-]{36}$/i.test(v)
@@ -41,7 +42,8 @@ export async function GET(_request: Request, ctx: RouteContext<'/api/partner/req
   if (!isMine && !openForPartner) return NextResponse.json({ error: 'Kein Zugriff auf diese Anfrage.' }, { status: 403 })
 
   const pending = isMine ? null : await loadPendingOffer(id, partner.id)
-  return NextResponse.json({ request: toPartnerView(row, partner.id, pending) })
+  const { jobs, payouts } = await loadJobs(isMine ? [id] : [])
+  return NextResponse.json({ request: toPartnerView(row, partner.id, pending, { job: jobs.get(id), payout: payouts.get(id) }) })
 }
 
 // Send an offer (price + message for the customer). It only goes to the admin: the request itself is not changed
@@ -97,28 +99,5 @@ export async function POST(request: Request, ctx: RouteContext<'/api/partner/req
       adminUrl,
     }).catch((err) => console.error('Partner offer admin email failed', err)),
   )
-  return NextResponse.json({ ok: true })
-}
-
-// Mark an accepted job as done.
-export async function PATCH(request: Request, ctx: RouteContext<'/api/partner/requests/[id]'>) {
-  const session = await verifiedPartner()
-  if ('response' in session) return session.response
-
-  const { id } = await ctx.params
-  if (!isUuid(id)) return NextResponse.json({ error: 'Anfrage nicht gefunden.' }, { status: 404 })
-  const body = await readJson<{ action: unknown }>(request)
-  if (body.action !== 'done') return NextResponse.json({ error: 'Ungültige Aktion.' }, { status: 400 })
-
-  const { data, error } = await supabase
-    .from('requests')
-    .update({ status: 'done' })
-    .eq('id', id)
-    .eq('partner_id', session.partner.id)
-    .in('status', ['offer_accepted', 'assigned'])
-    .select('id')
-  if (error || !data?.length) {
-    return NextResponse.json({ error: 'Status konnte nicht geändert werden.' }, { status: 409 })
-  }
   return NextResponse.json({ ok: true })
 }

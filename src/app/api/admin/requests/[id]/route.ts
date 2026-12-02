@@ -23,6 +23,11 @@ export async function PATCH(request: Request, ctx: RouteContext<'/api/admin/requ
   } else if (body.action === 'assign') {
     const partnerId = body.partnerId === '' || body.partnerId == null ? null : body.partnerId
     if (partnerId !== null && !isUuid(partnerId)) return jsonError('Ungültiger Partner.', 400)
+    // Once the partner checked in via GPS, the verification (GPS/timer/code/signature) belongs to him.
+    const { data: current } = await supabase.from('requests').select('status').eq('id', id).maybeSingle()
+    if (current && ['in_progress', 'done'].includes(current.status as string)) {
+      return jsonError('Partner ist bereits vor Ort bzw. der Auftrag ist abgeschlossen – Zuweisung nicht mehr änderbar.', 409)
+    }
     values = {
       partner_id: partnerId,
       status: partnerId ? 'assigned' : 'new',

@@ -7,12 +7,14 @@ import { useLang } from '@/components/LanguageProvider'
 import OrderSteps from '@/components/OrderSteps'
 import RequestsChart, { type ChartMetric } from '@/components/admin/RequestsChart'
 import type { PartnerCounts, PartnerView } from '@/lib/partnerViews'
+import type { JobView, Payout } from '@/lib/verificationRules'
+import JobVerification from '@/components/partner/JobVerification'
 
 // "Meine Aufträge" sub-filters, matching the 3-step stepper (OrderSteps).
 const MINE_FILTERS: Record<string, (s: string) => boolean> = {
   meine: () => true,
   'meine-angebot': (s) => s === 'offer_pending' || s === 'offer_sent',
-  'meine-angenommen': (s) => s === 'offer_accepted' || s === 'assigned',
+  'meine-angenommen': (s) => s === 'offer_accepted' || s === 'assigned' || s === 'in_progress',
   'meine-erledigt': (s) => s === 'done',
 }
 
@@ -34,10 +36,12 @@ type PartnerRequest = {
   preferred_time: string | null
   is_flexible: boolean
   note: string | null
-  status: 'new' | 'offer_pending' | 'assigned' | 'offer_sent' | 'offer_accepted' | 'offer_rejected' | 'done'
+  status: 'new' | 'offer_pending' | 'assigned' | 'offer_sent' | 'offer_accepted' | 'offer_rejected' | 'in_progress' | 'done'
   created_at: string
   offer: { price: number; message: string | null; sent_at: string | null } | null
   customer: { name: string | null; email: string; phone: string | null; address: string | null } | null
+  job: JobView | null
+  payout: Payout | null
 }
 
 const STATUS_STYLE: Record<string, string> = {
@@ -45,6 +49,7 @@ const STATUS_STYLE: Record<string, string> = {
   offer_sent: 'bg-[#EDE9FE] text-[#5B21B6]',
   offer_accepted: 'bg-[#DCFCE7] text-[#166534]',
   assigned: 'bg-[#DCFCE7] text-[#166534]',
+  in_progress: 'bg-[#DBEAFE] text-[#1E40AF]',
   done: 'bg-[#F5F5F0] text-[#4B5563]',
 }
 
@@ -77,9 +82,12 @@ export default function PartnerRequests({
       region?: { postcode: string | null; city: string | null }
     }>('partner', '/api/partner/requests')
     if (res.ok && res.data) {
+      const mineRows = res.data.mine ?? []
       setOpen(res.data.open ?? [])
-      setMine(res.data.mine ?? [])
+      setMine(mineRows)
       setRegion(res.data.region ?? null)
+      // Keep the open detail dialog in sync (verification steps change the job).
+      setSelected((prev) => (prev ? (mineRows.find((r) => r.id === prev.id) ?? prev) : null))
     } else if (res.status !== 401) {
       setNotice(t('Anfragen konnten nicht geladen werden.', 'تعذّر تحميل الطلبات.', 'Requests could not be loaded.'))
     }
@@ -112,12 +120,17 @@ export default function PartnerRequests({
       offer_sent: t('Beim Kunden', 'لدى العميل', 'With customer'),
       offer_accepted: t('Bestätigt', 'مؤكَّد', 'Confirmed'),
       assigned: t('Bestätigt', 'مؤكَّد', 'Confirmed'),
-      done: t('Erledigt', 'منجز', 'Done'),
+      in_progress: t('Partner vor Ort', 'الشريك في الموقع', 'Partner on site'),
+      done: t('Abgeschlossen', 'مكتمل', 'Completed'),
       new: t('Neu', 'جديد', 'New'),
       offer_rejected: t('Neu', 'جديد', 'New'),
     })[s]
 
   const formatPrice = (v: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }).format(v)
+  const payoutText = (p: Payout) =>
+    p.net_amount === null
+      ? t('wird geprüft', 'قيد المراجعة', 'under review')
+      : `${formatPrice(p.net_amount)} · ${p.status === 'paid' ? t('ausgezahlt', 'تم الدفع', 'paid') : t('freigegeben', 'مُفرَج عنها', 'released')}`
   const formatDate = (d: string | null) => {
     if (!d) return null
     const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T12:00:00` : d)
@@ -159,19 +172,6 @@ export default function PartnerRequests({
     setSelected(null)
     setNotice(t('Angebot an KlarFix gesendet. Wir prüfen es und leiten es an den Kunden weiter.', 'تم إرسال العرض إلى KlarFix. سنراجعه ونرسله إلى العميل.', 'Offer sent to KlarFix. We review it and forward it to the customer.'))
     await load()
-  }
-
-  async function markDone(r: PartnerRequest) {
-    setBusy(true)
-    const res = await callApi('partner', `/api/partner/requests/${r.id}`, 'PATCH', { action: 'done' })
-    setBusy(false)
-    if (res.ok) {
-      setSelected(null)
-      setNotice(t('Auftrag als erledigt markiert.', 'تم تعليم الطلب كمنجز.', 'Job marked as done.'))
-      await load()
-    } else {
-      setFormError(t('Status konnte nicht geändert werden.', 'تعذّر تغيير الحالة.', 'Status could not be changed.'))
-    }
   }
 
   if (loading) return <p className="text-center text-primary/70">{t('Lade…', 'جارٍ التحميل…', 'Loading…')}</p>
@@ -367,12 +367,18 @@ export default function PartnerRequests({
                     <span className="text-primary/70">{t('Betrag', 'المبلغ', 'Amount')}</span>
                     <span className="font-semibold text-primary">{r.offer ? formatPrice(r.offer.price) : '–'}</span>
                   </div>
+                  {r.payout && (
+                    <div className="mt-1 flex items-center justify-between text-sm">
+                      <span className="text-primary/70">{t('Auszahlung netto', 'الدفعة الصافية', 'Net payout')}</span>
+                      <span className="font-semibold text-[#166534]">{payoutText(r.payout)}</span>
+                    </div>
+                  )}
                 </button>
               </li>
             ))}
           </ul>
           <div className="hidden overflow-x-auto rounded-xl bg-card shadow-sm md:block">
-            <table className="w-full min-w-[640px] text-start text-sm">
+            <table className="w-full min-w-[760px] text-start text-sm">
               <thead className="border-b border-primary/10 bg-primary/5 text-[12px] font-semibold uppercase tracking-wide text-primary/70">
                 <tr>
                   <th className="px-4 py-3 text-start">{t('Datum', 'التاريخ', 'Date')}</th>
@@ -380,6 +386,7 @@ export default function PartnerRequests({
                   <th className="px-4 py-3 text-start">{t('Adresse', 'العنوان', 'Address')}</th>
                   <th className="px-4 py-3 text-start">{t('Auftrag', 'الطلب', 'Job')}</th>
                   <th className="px-4 py-3 text-end">{t('Betrag', 'المبلغ', 'Amount')}</th>
+                  <th className="px-4 py-3 text-end">{t('Auszahlung netto', 'الدفعة الصافية', 'Net payout')}</th>
                   <th className="px-4 py-3 text-start">{t('Status', 'الحالة', 'Status')}</th>
                 </tr>
               </thead>
@@ -391,6 +398,7 @@ export default function PartnerRequests({
                     <td className="px-4 py-3">{r.customer?.address ?? (place(r) || '–')}</td>
                     <td className="px-4 py-3">{r.service_type}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-end font-semibold">{r.offer ? formatPrice(r.offer.price) : '–'}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-end font-semibold text-[#166534]">{r.payout ? payoutText(r.payout) : '–'}</td>
                     <td className="px-4 py-3">
                       <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STATUS_STYLE.done}`}>{statusLabel('done')}</span>
                     </td>
@@ -554,15 +562,18 @@ export default function PartnerRequests({
                     <Mail className="h-4 w-4" /> E-Mail
                   </a>
                 )}
-                <button
-                  type="button"
-                  onClick={() => markDone(selected)}
-                  disabled={busy}
-                  className="min-h-[44px] w-full rounded-lg border border-primary/30 px-4 font-medium text-primary hover:bg-primary/5 disabled:opacity-50"
-                >
-                  {t('Als erledigt markieren', 'تعليم كمنجز', 'Mark as done')}
-                </button>
               </div>
+            )}
+
+            {revealed && ['offer_accepted', 'assigned', 'in_progress', 'done'].includes(selected.status) && (
+              <JobVerification
+                requestId={selected.id}
+                job={selected.job}
+                payout={selected.payout}
+                customerName={revealed.name}
+                locale={locale}
+                onChanged={load}
+              />
             )}
           </div>
         </div>

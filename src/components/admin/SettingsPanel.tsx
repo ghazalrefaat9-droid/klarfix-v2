@@ -6,12 +6,13 @@ import PasswordInput from '@/components/PasswordInput'
 const inputClass =
   'mt-1 w-full rounded-lg border border-primary/20 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30'
 
-type Loaded = { email: string; companyName: string; contactEmail: string }
+type Loaded = { email: string; companyName: string; contactEmail: string; commissionPercent?: number }
 
 export default function SettingsPanel({ onMessage }: { onMessage: (msg: string) => void }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [companyName, setCompanyName] = useState('')
   const [contactEmail, setContactEmail] = useState('')
+  const [commission, setCommission] = useState('')
   const [newEmail, setNewEmail] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -26,10 +27,11 @@ export default function SettingsPanel({ onMessage }: { onMessage: (msg: string) 
         setError('Einstellungen konnten nicht geladen werden.')
         return
       }
-      const data = (await res.json()) as { email: string; companyName: string; contactEmail: string }
+      const data = (await res.json()) as Loaded
       setLoaded(data)
       setCompanyName(data.companyName)
       setContactEmail(data.contactEmail)
+      setCommission(String(data.commissionPercent ?? ''))
     }
     load()
   }, [])
@@ -47,7 +49,14 @@ export default function SettingsPanel({ onMessage }: { onMessage: (msg: string) 
     const res = await fetch('/api/admin/settings', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ currentPassword, newEmail, newPassword, companyName, contactEmail }),
+      body: JSON.stringify({
+        currentPassword,
+        newEmail,
+        newPassword,
+        companyName,
+        contactEmail,
+        ...(commission.trim() ? { commissionPercent: commission } : {}),
+      }),
     })
     const data = (await res.json().catch(() => ({}))) as { error?: string; email?: string }
     setSaving(false)
@@ -72,6 +81,7 @@ export default function SettingsPanel({ onMessage }: { onMessage: (msg: string) 
       setLoaded(fresh)
       setCompanyName(fresh.companyName)
       setContactEmail(fresh.contactEmail)
+      setCommission(String(fresh.commissionPercent ?? ''))
     }
   }
 
@@ -89,6 +99,23 @@ export default function SettingsPanel({ onMessage }: { onMessage: (msg: string) 
             type="email"
             value={contactEmail}
             onChange={(e) => setContactEmail(e.target.value)}
+            className={inputClass}
+          />
+        </label>
+      </section>
+
+      <section className="space-y-4 border-t border-primary/10 pt-6">
+        <h2 className="text-lg font-semibold">Auszahlungen / المدفوعات</h2>
+        <label className="block text-sm font-medium">
+          Provision in % (wird bei Freigabe vom Partner-Betrag abgezogen)
+          <input
+            type="number"
+            inputMode="decimal"
+            min="0"
+            max="100"
+            step="0.01"
+            value={commission}
+            onChange={(e) => setCommission(e.target.value)}
             className={inputClass}
           />
         </label>

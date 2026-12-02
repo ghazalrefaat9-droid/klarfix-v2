@@ -16,7 +16,7 @@ export const EXPORT_STATUSES: Record<string, string[]> = {
   neu: ['new'],
   erledigt: ['done'],
   storniert: ['offer_rejected'],
-  'in Bearbeitung': ['assigned', 'offer_sent', 'offer_accepted'],
+  'in Bearbeitung': ['assigned', 'offer_sent', 'offer_accepted', 'in_progress'],
 }
 
 export const EXPORT_TYPES = ['all', 'bookings', 'customers', 'partners'] as const

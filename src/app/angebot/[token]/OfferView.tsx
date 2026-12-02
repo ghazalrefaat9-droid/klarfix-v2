@@ -7,6 +7,8 @@ import { CheckCircle2, ShieldCheck, Star, XCircle } from 'lucide-react'
 import { useLang } from '@/components/LanguageProvider'
 import OrderSteps from '@/components/OrderSteps'
 import MediaPreview from '@/components/MediaPreview'
+import CustomerJobStatus from '@/components/CustomerJobStatus'
+import type { JobView } from '@/lib/verificationRules'
 
 type Offer = {
   status: string
@@ -19,6 +21,7 @@ type Offer = {
   price: number
   message: string | null
   media?: { id: string; kind: 'video' | 'photo'; url: string }[]
+  job?: JobView | null
   partner: {
     verified: boolean
     experience_years: number | null
@@ -109,7 +112,7 @@ export default function OfferView() {
     )
   }
 
-  const accepted = offer.status === 'offer_accepted' || offer.status === 'done'
+  const accepted = offer.status === 'offer_accepted' || offer.status === 'in_progress' || offer.status === 'done'
   const p = offer.partner
 
   return (
@@ -120,6 +123,8 @@ export default function OfferView() {
       {offer.status !== 'offer_rejected' && (
         <OrderSteps status={offer.status} className="mt-6 rounded-2xl bg-card p-4 shadow-sm" />
       )}
+
+      {accepted && <CustomerJobStatus job={offer.job ?? null} locale={locale} onRefresh={load} />}
 
       <section className="mt-6 rounded-2xl bg-card p-6 shadow-sm">
         <p className="text-sm text-primary/70">{t('Preis', 'السعر', 'Price')}</p>

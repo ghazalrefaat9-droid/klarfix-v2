@@ -5,6 +5,7 @@ import { hashSetupToken, isWellFormedToken } from '@/lib/partnerSetup'
 import { sendDecisionToPartner } from '@/lib/offerMail'
 import { cityFromAddress, parseMessage } from '@/lib/requests'
 import { listApprovedMedia } from '@/lib/mediaServer'
+import { loadVerification, toJobView } from '@/lib/jobVerification'
 import { siteUrl } from '@/lib/siteUrl'
 
 const INVALID = 'Dieses Angebot ist nicht mehr gültig.'
@@ -59,7 +60,8 @@ export async function GET(_request: Request, ctx: RouteContext<'/api/offers/[tok
   if (!row || row.partner_price === null) return NextResponse.json({ error: INVALID }, { status: 404 })
   const partner = await loadPartner(row.partner_id as string)
   const parsed = parseMessage(row.message)
-  const accepted = row.status === 'offer_accepted' || row.status === 'done'
+  const accepted = row.status === 'offer_accepted' || row.status === 'in_progress' || row.status === 'done'
+  const job = accepted ? toJobView(await loadVerification(row.id).catch(() => null)) : null
 
   return NextResponse.json({
     status: row.status,
@@ -73,6 +75,8 @@ export async function GET(_request: Request, ctx: RouteContext<'/api/offers/[tok
     message: row.partner_message,
     // Approved media only (listApprovedMedia filters on status = 'approved').
     media: await listApprovedMedia(row.partner_id as string),
+    // Verification progress (GPS check-in, timer, code, signature) – never the code itself.
+    job,
     partner: {
       verified: partner?.verified === true,
       experience_years: partner?.experience_years ?? null,

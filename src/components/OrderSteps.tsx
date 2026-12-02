@@ -7,9 +7,10 @@ type StepState = 'done' | 'active' | 'todo'
 
 // Progress derived only from the existing request status:
 // offer_pending (partner view: waiting for admin) -> 1 done | offer_sent -> 1 done, 2 waiting
-// offer_accepted / assigned -> 1+2 done | done -> all done.
+// offer_accepted / assigned -> 1+2 done | in_progress (partner on site) -> 3 active | done -> all done.
 function stepStates(status: string): [StepState, StepState, StepState] {
   if (status === 'done') return ['done', 'done', 'done']
+  if (status === 'in_progress') return ['done', 'done', 'active']
   if (status === 'offer_accepted' || status === 'assigned') return ['done', 'done', 'todo']
   if (status === 'offer_sent') return ['done', 'active', 'todo']
   if (status === 'offer_pending') return ['done', 'todo', 'todo']
@@ -55,7 +56,7 @@ export default function OrderSteps({ status, className = '' }: { status: string;
   const labels = [
     t('Angebot gesendet', 'تم إرسال العرض', 'Offer sent'),
     t('Kunde hat angenommen', 'وافق العميل', 'Customer accepted'),
-    t('Auftrag erledigt', 'تم إنجاز الطلب', 'Job done'),
+    t('Abgeschlossen', 'مكتمل', 'Completed'),
   ]
 
   return (

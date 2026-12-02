@@ -130,7 +130,11 @@ export default function PartnerMedia() {
       <div className="rounded-xl bg-card p-5 shadow-sm">
         <ul className="list-disc space-y-1 ps-5 text-sm text-primary/80">
           <li>
-            Bis zu {MAX_VIDEOS} Videos (max. {MAX_VIDEO_SECONDS} Sekunden, max. 20 MB) und {MAX_PHOTOS} Fotos (Vorher/Nachher).
+            Bis zu {MAX_VIDEOS} Videos (max. {MAX_VIDEO_SECONDS} Sekunden, max. 20 MB) und {MAX_PHOTOS} Fotos für Ihr Profil.
+          </li>
+          <li>
+            Nur für Ihr Profil – nicht zur Auftrags-Verifizierung. Aufträge werden ohne Fotos bestätigt: Kein Foto - Nur GPS + Code + Unterschrift /
+            بدون صور - فقط GPS + كود + توقيع
           </li>
           <li>Kein Logo, kein Firmenname, keine Telefonnummer und kein Social-Media-Link im Bild oder Ton.</li>
           <li>Jedes Medium wird von KlarFix geprüft. Erst nach Freigabe ist es für Kunden sichtbar.</li>

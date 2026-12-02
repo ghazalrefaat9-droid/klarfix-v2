@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { REINIGUNGSARTEN, reinigungsartText } from '@/lib/services'
 import { ANREDEN, ANREDE_LABELS, type LeadPayload } from '@/lib/leads'
 import { useLang } from '@/components/LanguageProvider'
+import { BOOKING_CODE_KEY } from '@/lib/verificationRules'
 import AddressAutocomplete from '@/components/AddressAutocomplete'
 import PhotoUpload, { type LeadPhoto } from '@/components/PhotoUpload'
 import SliderPicker, {
@@ -221,6 +222,9 @@ function BookingForm() {
       return
     }
 
+    const { code } = ((await res.json().catch(() => null)) ?? {}) as { code?: string | null }
+    if (code) sessionStorage.setItem(BOOKING_CODE_KEY, code)
+    else sessionStorage.removeItem(BOOKING_CODE_KEY)
     router.push('/danke')
   }
 

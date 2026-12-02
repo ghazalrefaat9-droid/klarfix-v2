@@ -2,14 +2,19 @@
 // Privacy rule: partners only get customer contact data (name, email, phone, street address)
 // after the customer accepted their offer. The partner view is built field by field, never by spreading the row.
 
-export type RequestStatus = 'new' | 'assigned' | 'offer_sent' | 'offer_accepted' | 'offer_rejected' | 'done'
+import type { JobView, Payout } from '@/lib/verificationRules'
+
+// in_progress = partner checked in on site via GPS ("Ich bin da") until the customer signed (then done).
+export type RequestStatus = 'new' | 'assigned' | 'offer_sent' | 'offer_accepted' | 'offer_rejected' | 'in_progress' | 'done'
 
 // Statuses in which a request is open for offers.
 export const OPEN_STATUSES: RequestStatus[] = ['new', 'offer_rejected']
 // Statuses in which the assigned partner may see the customer's contact data.
 // "assigned" = assigned manually by the admin (legacy flow), which is an explicit admin decision.
-export const REVEAL_STATUSES: RequestStatus[] = ['offer_accepted', 'done', 'assigned']
-export const PARTNER_OWN_STATUSES: RequestStatus[] = ['offer_sent', 'offer_accepted', 'done', 'assigned']
+export const REVEAL_STATUSES: RequestStatus[] = ['offer_accepted', 'in_progress', 'done', 'assigned']
+export const PARTNER_OWN_STATUSES: RequestStatus[] = ['offer_sent', 'offer_accepted', 'in_progress', 'done', 'assigned']
+// Statuses in which the partner can work through the verification ("Ich bin da" … signature).
+export const WORK_STATUSES: RequestStatus[] = ['offer_accepted', 'assigned', 'in_progress']
 
 export const REQUEST_COLUMNS =
   'id, customer_name, customer_email, customer_phone, customer_address, postcode, city, service_type, area_sqm, message, preferred_date, preferred_time, is_flexible, status, partner_id, partner_price, partner_message, offer_sent_at, offer_responded_at, rejected_partner_ids, created_at'
@@ -55,6 +60,9 @@ export type PartnerRequestView = {
   created_at: string
   offer: { price: number; message: string | null; sent_at: string | null } | null
   customer: { name: string | null; email: string; phone: string | null; address: string | null } | null
+  // Only for the partner's own jobs: verification progress (never the code) and the released payout.
+  job: JobView | null
+  payout: Payout | null
 }
 
 const LINE_PREFIX = /^(Adresse|Wunschtermin|Uhrzeit|Zimmer):\s*(.*)$/i
@@ -144,6 +152,7 @@ export function toPartnerView(
   row: RequestRow,
   partnerId: string,
   pendingOffer: { price: number; message: string | null; created_at: string } | null = null,
+  extras: { job?: JobView | null; payout?: Payout | null } = {},
 ): PartnerRequestView {
   const parsed = parseMessage(row.message)
   const isMine = row.partner_id === partnerId
@@ -175,6 +184,8 @@ export function toPartnerView(
     customer: reveal
       ? { name: row.customer_name, email: row.customer_email, phone: row.customer_phone, address }
       : null,
+    job: isMine ? (extras.job ?? null) : null,
+    payout: isMine ? (extras.payout ?? null) : null,
   }
 }
 
