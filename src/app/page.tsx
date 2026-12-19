@@ -126,16 +126,7 @@ export default function HomePage() {
             <h1 className="text-[38px] font-bold leading-[1.08] tracking-tight text-deep-green md:text-5xl lg:text-6xl">
               {heroA}{' '}
               {heroB && (
-                <span className="kf-price-accent rounded-[6px] px-2 py-0">
-                  {heroB.endsWith('.') ? (
-                    <>
-                      {heroB.slice(0, -1)}
-                      <span className="text-cta">.</span>
-                    </>
-                  ) : (
-                    heroB
-                  )}
-                </span>
+                <span className="inline-block -rotate-1 rounded-[6px] bg-sand px-2 py-0 text-deep-green">{heroB}</span>
               )}
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-snug text-deep-green md:mx-0 md:text-lg">
