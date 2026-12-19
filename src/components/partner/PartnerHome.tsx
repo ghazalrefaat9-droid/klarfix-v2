@@ -58,7 +58,7 @@ export default function PartnerHome({
         <Tile icon={Video} color={BRAND.teal} label={t('Video hochladen', 'رفع فيديو', 'Upload video')} onClick={() => onSelect('video')} />
       </div>
 
-      <div className="rounded-2xl bg-peach p-5 text-center text-deep-green shadow-sm">
+      <div className="rounded-2xl bg-sand p-5 text-center text-deep-green shadow-sm">
         <p className="break-words text-lg font-bold">Noch kein Video? Deine Konkurrenz hat schon eins!</p>
         <button
           type="button"

@@ -2,7 +2,7 @@
 @config "../../tailwind.config.js";
 
 /* KlarFix colour system – the ONLY place brand hex values are defined for the UI.
-   Target share of visible UI area: mint 32%, white 30%, peach 8%, deep green 17%,
+   Target share of visible UI area: mint 32%, white 30%, sand 8%, deep green 17%,
    teal 6%, CTA orange 3%, derived borders/shadows 4%.
    Emails/SVG files cannot read CSS variables; they mirror these hexes (see src/lib/brand.ts). */
 @theme {
@@ -14,7 +14,7 @@
   /* Approved palette */
   --color-mint: #EAF6F1;
   --color-white: #FFFFFF;
-  --color-peach: #FFDDD2;
+  --color-sand: #F3E9D2;
   --color-deep-green: #123F35;
   --color-teal: #006D77;
   --color-cta: #B34A1F;
@@ -90,7 +90,7 @@ textarea {
   accent-color: var(--color-teal);
 }
 
-/* Visible focus everywhere: teal on light surfaces, peach on deep-green surfaces (.kf-dark).
+/* Visible focus everywhere: teal on light surfaces, sand on deep-green surfaces (.kf-dark).
    In a layer so component utilities (e.g. focus rings on inputs) can still refine it. */
 @layer base {
   :focus-visible {
@@ -98,7 +98,7 @@ textarea {
     outline-offset: 2px;
   }
   .kf-dark :focus-visible {
-    outline-color: var(--color-peach);
+    outline-color: var(--color-sand);
   }
 }
 
@@ -114,6 +114,31 @@ textarea {
 }
 @media (prefers-reduced-motion: reduce) {
   .klarfix-bell-shake { animation: none; }
+}
+
+/* Hero accent "Klare Preise.": teal text, warm-sand marker on the lower half and a short hand-drawn
+   CTA-orange underline. Backgrounds (not extra elements) so the text stays selectable and wraps cleanly.
+   The underline SVG is a data URI, which cannot read CSS variables: its stroke is --color-cta (#B34A1F). */
+.kf-price-accent {
+  color: var(--color-teal);
+  /* Arial has no 800 face (a fallback face would change the line height), so a hairline stroke adds the extra weight */
+  -webkit-text-stroke: 0.018em currentColor;
+  letter-spacing: -0.035em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M4 9C42 4 88 3 124 6S178 11 196 6' fill='none' stroke='%23B34A1F' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E"),
+    linear-gradient(to bottom, transparent 55%, var(--color-sand) 55%, var(--color-sand) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-position: 0.3em 100%, 0 0;
+  background-size: 72% 0.2em, 100% 100%;
+  animation: kf-underline-draw 600ms ease-out 1 both;
+}
+@keyframes kf-underline-draw {
+  from { background-size: 0% 0.2em, 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kf-price-accent { animation: none; }
 }
 
 /* Hero scroll arrows: gentle bounce + soft pulse; hidden after the first scroll (.scrolled) */

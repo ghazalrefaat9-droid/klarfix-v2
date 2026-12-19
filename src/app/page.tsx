@@ -8,7 +8,7 @@ import { useLang } from '@/components/LanguageProvider'
 import AlleReinigungsartenCompact from '@/components/AlleReinigungsartenCompact'
 import { BRAND } from '@/lib/brand'
 
-// "So funktioniert es": white cards with teal step icons on the peach section.
+// "So funktioniert es": white cards with teal step icons on the sand section.
 const STEPS = [
   {
     icon: Send,
@@ -126,7 +126,16 @@ export default function HomePage() {
             <h1 className="text-[38px] font-bold leading-[1.08] tracking-tight text-deep-green md:text-5xl lg:text-6xl">
               {heroA}{' '}
               {heroB && (
-                <span className="inline-block -rotate-1 rounded-[6px] bg-peach px-2 py-0 text-deep-green">{heroB}</span>
+                <span className="kf-price-accent rounded-[6px] px-2 py-0">
+                  {heroB.endsWith('.') ? (
+                    <>
+                      {heroB.slice(0, -1)}
+                      <span className="text-cta">.</span>
+                    </>
+                  ) : (
+                    heroB
+                  )}
+                </span>
               )}
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-snug text-deep-green md:mx-0 md:text-lg">
@@ -186,7 +195,7 @@ export default function HomePage() {
 
       <AlleReinigungsartenCompact />
 
-      <div className="relative isolate bg-peach">
+      <div className="relative isolate bg-sand">
       <section className="mx-auto max-w-2xl px-4 py-[74px]">
         <h2 className="text-center text-3xl font-bold text-deep-green">
           {t('So funktioniert es', 'كيف تعمل الخدمة', 'How it works')}

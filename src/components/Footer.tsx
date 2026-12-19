@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="relative isolate kf-dark mt-16 bg-deep-green text-mint">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
         <div>
-          <p className="text-lg font-bold text-peach">KlarFix</p>
+          <p className="text-lg font-bold text-sand">KlarFix</p>
           <p className="mt-2 text-sm">
             {t(
               'Reinigungsservice in Stuttgart und Umgebung.',
@@ -31,12 +31,12 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/partner/werden" className="hover:text-peach">
+              <Link href="/partner/werden" className="hover:text-sand">
                 {t('Partner werden', 'كن شريكاً', 'Become a partner')}
               </Link>
             </li>
             <li>
-              <Link href="/partner/login" className="hover:text-peach">
+              <Link href="/partner/login" className="hover:text-sand">
                 {t('Partner-Login', 'دخول الشركاء', 'Partner login')}
               </Link>
             </li>

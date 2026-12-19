@@ -4,7 +4,7 @@
 export const BRAND = {
   mint: 'var(--color-mint)',
   white: 'var(--color-white)',
-  peach: 'var(--color-peach)',
+  sand: 'var(--color-sand)',
   deepGreen: 'var(--color-deep-green)',
   teal: 'var(--color-teal)',
   cta: 'var(--color-cta)',
@@ -15,7 +15,7 @@ export const BRAND = {
 export const BRAND_HEX = {
   mint: '#EAF6F1',
   white: '#FFFFFF',
-  peach: '#FFDDD2',
+  sand: '#F3E9D2',
   deepGreen: '#123F35',
   teal: '#006D77',
   cta: '#B34A1F',

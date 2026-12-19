@@ -32,7 +32,7 @@ const MUTED = 'color-mix(in srgb, var(--color-deep-green) 75%, transparent)'
 
 const TYPE_STYLE: Record<AdminNotification['type'], { icon: LucideIcon; color: string; bg: string }> = {
   chat: { icon: MessageCircle, color: BRAND.teal, bg: BRAND.mint },
-  partner: { icon: UserPlus, color: BRAND.deepGreen, bg: BRAND.peach },
+  partner: { icon: UserPlus, color: BRAND.deepGreen, bg: BRAND.sand },
   request: { icon: Sparkles, color: BRAND.deepGreen, bg: BRAND.mint },
   other: { icon: Bell, color: MUTED, bg: BRAND.mint },
 }

@@ -93,7 +93,7 @@ type PartnerOption = { id: string; company_name: string }
 type Tab = 'start' | 'requests' | 'partners' | 'media' | 'stats' | 'payouts'
 
 const STATUS: Record<string, { label: string; className: string }> = {
-  new: { label: 'Neu', className: 'bg-peach text-deep-green' },
+  new: { label: 'Neu', className: 'bg-sand text-deep-green' },
   assigned: { label: 'Zugewiesen', className: 'bg-info-soft text-info' },
   offer_sent: { label: 'Angebot gesendet', className: 'bg-category-soft text-category' },
   offer_accepted: { label: 'Bestätigt', className: 'bg-success-soft text-success' },

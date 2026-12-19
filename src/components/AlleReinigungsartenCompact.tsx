@@ -10,10 +10,10 @@ import { BRAND } from '@/lib/brand'
 // The first 6 services are shown directly, the rest after "Alle 14 Leistungen anzeigen".
 const INITIAL_COUNT = 6
 
-// Highlighted cards: one deep-green "popular" card and one peach card; all others are white with teal icons on mint.
+// Highlighted cards: one deep-green "popular" card and one sand card; all others are white with teal icons on mint.
 const FEATURED: Partial<Record<Reinigungsart['id'], { bg: string; text: string; iconCircle: string; icon: string; popular?: boolean }>> = {
   wohnung: { bg: BRAND.deepGreen, text: 'text-white', iconCircle: 'bg-white/15', icon: BRAND.mint, popular: true },
-  haus: { bg: BRAND.peach, text: 'text-deep-green', iconCircle: 'bg-white', icon: BRAND.teal },
+  haus: { bg: BRAND.sand, text: 'text-deep-green', iconCircle: 'bg-white', icon: BRAND.teal },
 }
 
 const SOFT_TINTS = [{ circle: BRAND.mint, icon: BRAND.teal }]
@@ -59,7 +59,7 @@ export default function AlleReinigungsartenCompact() {
                 }`}
               >
                 {featured?.popular && (
-                  <span className="absolute end-2 top-2 rounded-full bg-peach px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-deep-green">
+                  <span className="absolute end-2 top-2 rounded-full bg-sand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-deep-green">
                     {t('Beliebt', 'الأكثر طلباً', 'Popular')}
                   </span>
                 )}
