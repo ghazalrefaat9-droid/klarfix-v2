@@ -1,11 +1,12 @@
 import { CAMPAIGN_TEXT, SITE_NAME, sendMail } from '@/lib/mailer'
+import { BRAND_HEX } from '@/lib/brand'
 import { formatEuro } from '@/lib/requests'
 import { loadAdmin } from '@/lib/adminAuth'
 
 const escapeHtml = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 const button = (href: string, label: string) =>
-  `<a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 20px;background:#1B4332;color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold">${escapeHtml(label)}</a>`
+  `<a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 20px;background:${BRAND_HEX.cta};color:${BRAND_HEX.white};text-decoration:none;border-radius:8px;font-weight:bold">${escapeHtml(label)}</a>`
 
 // Offer email to the customer, sent only by the admin (partner -> admin -> customer). Sender is KlarFix:
 // no partner name or contact data; the customer accepts or rejects on the /angebot page.
@@ -34,7 +35,7 @@ export async function sendOfferEmail(opts: {
   const html = `
     <p>${escapeHtml(greeting)}</p>
     <p>Sie haben ein Angebot für Ihre Anfrage <strong>„${escapeHtml(opts.service)}“</strong> erhalten:</p>
-    <p style="font-size:22px;font-weight:bold;color:#1B4332;margin:12px 0">${escapeHtml(formatEuro(opts.price))}</p>
+    <p style="font-size:22px;font-weight:bold;color:${BRAND_HEX.deepGreen};margin:12px 0">${escapeHtml(formatEuro(opts.price))}</p>
     ${opts.message ? `<p style="white-space:pre-wrap">${escapeHtml(opts.message)}</p>` : ''}
     <p>${button(opts.offerUrl, 'Angebot ansehen')}</p>
     <p style="font-size:13px;opacity:.75">Über den Link können Sie das Angebot annehmen oder ablehnen.</p>
@@ -75,7 +76,7 @@ export async function sendPartnerOfferToAdmin(opts: {
   const html = `
     <p>Neues Partner-Angebot für <strong>„${escapeHtml(opts.service)}“</strong> (PLZ ${escapeHtml(opts.postcode)})</p>
     <p>Partner: <strong>${escapeHtml(opts.companyName)}</strong></p>
-    <p style="font-size:22px;font-weight:bold;color:#1B4332;margin:12px 0">${escapeHtml(formatEuro(opts.price))}</p>
+    <p style="font-size:22px;font-weight:bold;color:${BRAND_HEX.deepGreen};margin:12px 0">${escapeHtml(formatEuro(opts.price))}</p>
     ${opts.message ? `<p style="white-space:pre-wrap">Nachricht an Kunde: ${escapeHtml(opts.message)}</p>` : ''}
     <p>${button(opts.adminUrl, 'Partner Angebote ansehen')}</p>`
   await sendMail(to, `Neues Partner-Angebot: ${opts.service} (${opts.postcode}) – ${opts.companyName}`, text, html)

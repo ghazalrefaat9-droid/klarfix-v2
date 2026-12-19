@@ -1,14 +1,15 @@
 import { CAMPAIGN_TEXT, SITE_NAME, sendMail } from '@/lib/mailer'
+import { BRAND_HEX } from '@/lib/brand'
 import { NO_PHOTO_TEXT, formatDuration } from '@/lib/verificationRules'
 
 // Customer emails of the photo-free verification. Every email is German + Arabic.
 const escapeHtml = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 const button = (href: string, label: string) =>
-  `<a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 20px;background:#1B4332;color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold">${escapeHtml(label)}</a>`
+  `<a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 20px;background:${BRAND_HEX.cta};color:${BRAND_HEX.white};text-decoration:none;border-radius:8px;font-weight:bold">${escapeHtml(label)}</a>`
 
 const codeBox = (code: string) =>
-  `<p style="font-size:32px;font-weight:bold;letter-spacing:8px;color:#1B4332;margin:12px 0">${escapeHtml(code)}</p>`
+  `<p style="font-size:32px;font-weight:bold;letter-spacing:8px;color:${BRAND_HEX.deepGreen};margin:12px 0">${escapeHtml(code)}</p>`
 
 const time = (iso: string) => new Date(iso).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })
 

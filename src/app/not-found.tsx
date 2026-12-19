@@ -21,7 +21,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-8 inline-block rounded-full bg-primary px-7 py-3 font-semibold text-card transition-colors hover:bg-primary-hover"
+        className="mt-8 inline-block rounded-full bg-cta px-7 py-3 font-semibold text-white transition-colors hover:bg-cta-hover"
       >
         {t('Zur Startseite', 'إلى الصفحة الرئيسية', 'Back to home')}
       </Link>

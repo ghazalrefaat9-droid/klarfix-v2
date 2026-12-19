@@ -200,7 +200,7 @@ export default function PartnerApplications() {
                 disabled={busyId === a.id}
                 aria-label={`Antrag von ${a.full_name} löschen`}
                 title="Endgültig löschen"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-red-600 ring-1 ring-red-600/30 hover:bg-red-50 disabled:opacity-60"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-danger ring-1 ring-danger/30 hover:bg-danger-soft disabled:opacity-60"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -270,7 +270,7 @@ export default function PartnerApplications() {
           )}
 
           {setupLink?.id === a.id && setupLink.emailSent && (
-            <p className="mt-4 rounded-xl border border-[#166534]/20 bg-[#DCFCE7] p-3 text-sm font-medium text-[#166534]">
+            <p className="mt-4 rounded-xl border border-success/20 bg-success-soft p-3 text-sm font-medium text-success">
               ✅ E-Mail wurde automatisch an {setupLink.sentTo ?? a.email} gesendet. Der Partner lädt dort Passwort, Gewerbenachweis
               und Haftpflicht hoch.
             </p>

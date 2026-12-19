@@ -42,7 +42,7 @@ export default function RequestPhotos({ photos }: { photos: string[] }) {
 
   if (count === 0) {
     return (
-      <p className="flex items-center gap-2 text-sm text-[#4B5563]">
+      <p className="flex items-center gap-2 text-sm text-deep-green/75">
         <Camera className="h-4 w-4" /> Keine Fotos
       </p>
     )
@@ -53,7 +53,7 @@ export default function RequestPhotos({ photos }: { photos: string[] }) {
       <button
         type="button"
         onClick={() => setIndex(0)}
-        className="inline-flex items-center gap-2 rounded-full bg-[#1A4D2E] px-4 py-2 text-sm font-semibold text-[#FFFAF5] transition hover:bg-[#2D5A4C]"
+        className="inline-flex items-center gap-2 rounded-full bg-deep-green px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal"
       >
         <Camera className="h-4 w-4" />
         Fotos ansehen ({count})
@@ -64,7 +64,7 @@ export default function RequestPhotos({ photos }: { photos: string[] }) {
           role="dialog"
           aria-modal="true"
           aria-label={`Foto ${index + 1} von ${count}`}
-          className="fixed inset-0 z-[60] flex flex-col bg-[#0F2A1D]/95"
+          className="fixed inset-0 z-[60] kf-dark flex flex-col bg-deep-green/95"
           onClick={(e) => {
             e.stopPropagation()
             setIndex(null)
@@ -77,7 +77,7 @@ export default function RequestPhotos({ photos }: { photos: string[] }) {
             if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
           }}
         >
-          <div className="flex items-center justify-between gap-3 p-4 text-[#FFFAF5]" onClick={(e) => e.stopPropagation()}>
+          <div className="flex items-center justify-between gap-3 p-4 text-white" onClick={(e) => e.stopPropagation()}>
             <span className="text-sm font-semibold">
               Foto {index + 1} / {count}
             </span>
@@ -120,7 +120,7 @@ export default function RequestPhotos({ photos }: { photos: string[] }) {
                     go(-1)
                   }}
                   aria-label="Vorheriges Foto"
-                  className="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-[#FFFAF5] hover:bg-white/25 sm:left-4"
+                  className="absolute left-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:left-4"
                 >
                   <ChevronLeft className="h-7 w-7" />
                 </button>
@@ -131,7 +131,7 @@ export default function RequestPhotos({ photos }: { photos: string[] }) {
                     go(1)
                   }}
                   aria-label="Nächstes Foto"
-                  className="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-[#FFFAF5] hover:bg-white/25 sm:right-4"
+                  className="absolute right-2 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:right-4"
                 >
                   <ChevronRight className="h-7 w-7" />
                 </button>

@@ -142,20 +142,20 @@ export default function ExportCenterPage() {
     setTo('')
   }
 
-  if (!ready) return <div className={`${pageClass} p-8 text-center text-[#4B5563]`}>Lade…</div>
+  if (!ready) return <div className={`${pageClass} p-8 text-center text-deep-green/75`}>Lade…</div>
 
-  const labelClass = 'mb-1 block text-sm font-semibold text-[#1B4332]'
+  const labelClass = 'mb-1 block text-sm font-semibold text-deep-green'
 
   return (
     <div className={pageClass}>
       <main className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
         <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2A9DCC]">Backup & Export</p>
-            <h1 className="text-2xl font-extrabold text-[#1B4332] sm:text-3xl">📥 Export Center</h1>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal">Backup & Export</p>
+            <h1 className="text-2xl font-extrabold text-deep-green sm:text-3xl">📥 Export Center</h1>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[#2A9DCC]/10 px-3 py-1 text-xs font-semibold text-[#2A9DCC]" title="PIN-Sitzung läuft ab in">
+            <span className="rounded-full bg-teal/10 px-3 py-1 text-xs font-semibold text-teal" title="PIN-Sitzung läuft ab in">
               🔓 {formatCountdown(exportUntil - now)}
             </span>
             <BackToAdmin />
@@ -171,7 +171,7 @@ export default function ExportCenterPage() {
               aria-selected={type === t.value}
               onClick={() => setType(t.value)}
               className={`min-h-[44px] flex-1 whitespace-nowrap rounded-2xl px-4 text-sm font-bold transition ${
-                type === t.value ? 'bg-[#1B4332] text-[#FFF9F5] shadow-md' : 'text-[#4B5563] hover:bg-[#FFF9F5]'
+                type === t.value ? 'bg-deep-green text-white shadow-md' : 'text-deep-green/75 hover:bg-mint'
               }`}
             >
               {t.label}
@@ -181,8 +181,8 @@ export default function ExportCenterPage() {
 
         <section className={`${cardClass} mt-4 p-5 sm:p-6`}>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-bold text-[#1B4332]">Filter</h2>
-            <button type="button" onClick={resetFilters} className="text-sm font-semibold text-[#E86A33] hover:underline">
+            <h2 className="font-bold text-deep-green">Filter</h2>
+            <button type="button" onClick={resetFilters} className="text-sm font-semibold text-teal hover:underline">
               Zurücksetzen
             </button>
           </div>
@@ -213,13 +213,13 @@ export default function ExportCenterPage() {
               <span className={labelClass}>Date</span>
               <div className="flex items-center gap-2">
                 <input type="date" aria-label="From Date" className={fieldClass} value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} />
-                <span className="text-[#4B5563]">–</span>
+                <span className="text-deep-green/75">–</span>
                 <input type="date" aria-label="To Date" className={fieldClass} value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} />
               </div>
             </div>
             <label className="block">
               <span className={labelClass}>
-                Status {!statusApplies && <em className="font-normal text-[#4B5563]">(nur Bookings)</em>}
+                Status {!statusApplies && <em className="font-normal text-deep-green/75">(nur Bookings)</em>}
               </span>
               <select className={fieldClass} value={status} onChange={(e) => setStatus(e.target.value)} disabled={!statusApplies}>
                 <option value="all">All</option>
@@ -231,17 +231,17 @@ export default function ExportCenterPage() {
               </select>
             </label>
           </div>
-          {invalidRange && <p className="mt-3 text-sm font-semibold text-[#E85D5D]">Von-Datum liegt nach Bis-Datum.</p>}
+          {invalidRange && <p className="mt-3 text-sm font-semibold text-danger">Von-Datum liegt nach Bis-Datum.</p>}
         </section>
 
         <section className={`${cardClass} mt-4 p-5 sm:p-6`}>
-          <h2 className="mb-3 font-bold text-[#1B4332]">Format</h2>
+          <h2 className="mb-3 font-bold text-deep-green">Format</h2>
           <div role="radiogroup" className="grid grid-cols-3 gap-2 sm:gap-3">
             {FORMATS.map((f) => (
               <label
                 key={f.value}
                 className={`flex cursor-pointer flex-col items-center rounded-2xl border-2 px-3 py-3 text-center transition ${
-                  format === f.value ? 'border-[#E86A33] bg-[#E86A33]/5' : 'border-[#F0E4DA] hover:border-[#E86A33]/40'
+                  format === f.value ? 'border-teal bg-teal/5' : 'border-line hover:border-teal/40'
                 }`}
               >
                 <input
@@ -250,17 +250,17 @@ export default function ExportCenterPage() {
                   value={f.value}
                   checked={format === f.value}
                   onChange={() => setFormat(f.value)}
-                  className="accent-[#E86A33]"
+                  className="accent-teal"
                 />
-                <span className="mt-1 font-bold text-[#1B4332]">{f.label}</span>
-                <span className="text-xs text-[#4B5563]">{f.hint}</span>
+                <span className="mt-1 font-bold text-deep-green">{f.label}</span>
+                <span className="text-xs text-deep-green/75">{f.hint}</span>
               </label>
             ))}
           </div>
         </section>
 
         <section className="mt-6 text-center">
-          <p className="mb-3 text-sm font-semibold text-[#4B5563]" dir="rtl" aria-live="polite">
+          <p className="mb-3 text-sm font-semibold text-deep-green/75" dir="rtl" aria-live="polite">
             {invalidRange
               ? '—'
               : count.status === 'ok'
@@ -276,7 +276,7 @@ export default function ExportCenterPage() {
             <p
               role="status"
               className={`mt-4 rounded-xl px-3 py-2 text-sm font-semibold ${
-                message.kind === 'ok' ? 'bg-[#14A090]/10 text-[#14A090]' : 'bg-[#E85D5D]/10 text-[#E85D5D]'
+                message.kind === 'ok' ? 'bg-success-soft text-success' : 'bg-danger/10 text-danger'
               }`}
             >
               {message.text}

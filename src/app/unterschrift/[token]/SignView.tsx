@@ -59,7 +59,7 @@ export default function SignView() {
   if (done) {
     return (
       <main className="mx-auto max-w-lg px-4 py-16 text-center">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-[#166534]" />
+        <CheckCircle2 className="mx-auto h-12 w-12 text-teal" />
         <h1 className="mt-4 text-2xl font-bold">{t('Vielen Dank! Auftrag abgeschlossen.', 'شكراً لك! اكتمل الطلب.', 'Thank you! Job completed.')}</h1>
         <NoPhotoNotice className="mt-6 text-start" />
       </main>
@@ -78,7 +78,7 @@ export default function SignView() {
             'This job has already been signed or the link has expired.',
           )}
         </p>
-        <Link href="/" className="mt-6 inline-block rounded-full bg-primary px-6 py-3 font-semibold text-card hover:bg-primary-hover">
+        <Link href="/" className="mt-6 inline-block rounded-full bg-cta px-6 py-3 font-semibold text-white hover:bg-cta-hover">
           {t('Zur Startseite', 'إلى الصفحة الرئيسية', 'Go to homepage')}
         </Link>
       </main>
@@ -87,7 +87,7 @@ export default function SignView() {
 
   return (
     <main className="mx-auto max-w-lg px-4 py-10">
-      <p className="text-sm font-medium uppercase tracking-wide text-primary/60">{t('Reinigung bestätigen', 'تأكيد التنظيف', 'Confirm cleaning')}</p>
+      <p className="text-sm font-medium uppercase tracking-wide text-primary/75">{t('Reinigung bestätigen', 'تأكيد التنظيف', 'Confirm cleaning')}</p>
       <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{data.service_type}</h1>
       <NoPhotoNotice className="mt-4" />
 
@@ -115,7 +115,7 @@ export default function SignView() {
           </div>
           <div>
             <dt className="text-primary/70">{t('Code', 'الرمز', 'Code')}</dt>
-            <dd className="font-medium text-[#166534]">{t('bestätigt ✓', 'مؤكَّد ✓', 'confirmed ✓')}</dd>
+            <dd className="font-medium text-teal">{t('bestätigt ✓', 'مؤكَّد ✓', 'confirmed ✓')}</dd>
           </div>
         </dl>
       </section>

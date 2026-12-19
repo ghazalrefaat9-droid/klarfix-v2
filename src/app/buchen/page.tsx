@@ -17,7 +17,7 @@ import SliderPicker, {
 } from '@/components/SliderPicker'
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-primary/20 bg-card px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50'
+  'mt-1 w-full rounded-lg border border-primary/20 bg-card px-3 py-2 text-sm focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal disabled:cursor-not-allowed disabled:opacity-50'
 
 const TIME_MIN = '08:00'
 const TIME_MAX = '20:00'
@@ -332,7 +332,7 @@ function BookingForm() {
 
         <label className="block text-sm font-medium">
           {t('Stockwerk / Wohnung', 'الطابق / الشقة', 'Floor / apartment')}{' '}
-          <span className="font-normal text-primary/60">- {t('optional', 'اختياري', 'optional')}</span>
+          <span className="font-normal text-primary/75">- {t('optional', 'اختياري', 'optional')}</span>
           <input
             placeholder={t('z.B. 2. OG, Wohnung 5', 'مثال: الطابق 2، شقة 5', 'e.g. 2nd floor, apartment 5')}
             maxLength={100}
@@ -361,7 +361,7 @@ function BookingForm() {
             aria-haspopup="listbox"
             aria-expanded={isOpen}
             onClick={() => setIsOpen((v) => !v)}
-            className="flex w-full items-center justify-between gap-3 rounded-lg border border-primary/20 bg-card px-3 py-2.5 text-left text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="flex w-full items-center justify-between gap-3 rounded-lg border border-primary/20 bg-card px-3 py-2.5 text-left text-sm focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal"
           >
             {selected ? (
               <span className="min-w-0">
@@ -369,7 +369,7 @@ function BookingForm() {
                 <span className="block truncate text-xs text-primary/70">{reinigungsartText(selected, lang).desc}</span>
               </span>
             ) : (
-              <span className="text-primary/60">{t('Bitte wählen...', 'يرجى الاختيار...', 'Please select...')}</span>
+              <span className="text-primary/75">{t('Bitte wählen...', 'يرجى الاختيار...', 'Please select...')}</span>
             )}
             <span aria-hidden="true" className={`shrink-0 text-primary transition ${isOpen ? 'rotate-180' : ''}`}>
               ▾
@@ -503,7 +503,7 @@ function BookingForm() {
         <label htmlFor="buchen-message" className="block text-sm font-medium">
           {t('Nachricht', 'رسالة', 'Message')}
         </label>
-        <p id="buchen-message-help" className="text-xs text-primary/60">
+        <p id="buchen-message-help" className="text-xs text-primary/75">
           {t(
             'Beschreiben Sie kurz Art der Reinigung + Details. Je genauer, desto besser und günstiger Ihr Festpreis.',
             'صف باختصار نوع التنظيف والتفاصيل. كلما كان الوصف أدق، كان سعرك الثابت أفضل وأرخص.',
@@ -545,7 +545,7 @@ function BookingForm() {
           )}
           className={inputClass}
         />
-        <p id="buchen-message-note" className="text-xs text-primary/60">
+        <p id="buchen-message-note" className="text-xs text-primary/75">
           {t(
             'Optional - aber hilft uns, Ihnen den besten Preis zu geben. Keine Überraschungen vor Ort.',
             'اختياري - لكنه يساعدنا على تقديم أفضل سعر لك. بدون مفاجآت في الموقع.',
@@ -561,7 +561,7 @@ function BookingForm() {
       <button
         type="submit"
         disabled={loading || photosBusy}
-        className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-card hover:bg-primary-hover disabled:opacity-60"
+        className="w-full rounded-lg bg-cta px-4 py-3 font-semibold text-white hover:bg-cta-hover disabled:opacity-60"
       >
         {loading
           ? t('Wird gesendet…', 'جارٍ الإرسال…', 'Sending…')

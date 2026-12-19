@@ -29,7 +29,7 @@ export default function MediaPreview({
       {watermark && url && (
         <span
           aria-hidden
-          className="pointer-events-none absolute end-2 top-2 rounded-md bg-primary/70 px-2 py-0.5 text-[11px] font-bold tracking-wide text-[#FFFFFF]"
+          className="pointer-events-none absolute end-2 top-2 rounded-md bg-primary/70 px-2 py-0.5 text-[11px] font-bold tracking-wide text-white"
         >
           KlarFix
         </span>

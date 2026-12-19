@@ -17,7 +17,7 @@ import {
 } from '@/lib/partnerDocuments'
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-primary/20 bg-card px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20'
+  'mt-1 w-full rounded-lg border border-primary/20 bg-card px-3 py-2 text-sm focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal'
 
 type Info = { fullName: string; email: string; folder: string }
 
@@ -153,7 +153,7 @@ function SetupForm() {
         </p>
         <Link
           href="/partner/login"
-          className="mt-6 inline-block rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-card hover:bg-primary-hover"
+          className="mt-6 inline-block rounded-xl bg-cta px-6 py-3 text-sm font-semibold text-white hover:bg-cta-hover"
         >
           {t('Zum Login', 'تسجيل الدخول', 'Go to login')}
         </Link>
@@ -177,7 +177,7 @@ function SetupForm() {
           onChange={(e) => setPassword(e.target.value)}
           className={inputClass}
         />
-        <span className="mt-1 block text-xs text-primary/60">
+        <span className="mt-1 block text-xs text-primary/75">
           {t('Mindestens 8 Zeichen', '8 أحرف على الأقل', 'At least 8 characters')}
         </span>
       </label>
@@ -192,11 +192,11 @@ function SetupForm() {
                 file ? 'border-primary bg-primary/5' : 'border-primary/30 hover:bg-primary/5'
               }`}
             >
-              {file ? <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" /> : <FileUp className="h-5 w-5 shrink-0 text-primary/60" />}
+              {file ? <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" /> : <FileUp className="h-5 w-5 shrink-0 text-primary/75" />}
               <span className="min-w-0 flex-1 truncate">
                 {file ? file.name : t('Datei auswählen', 'اختر ملفاً', 'Choose file')}
               </span>
-              <span className="shrink-0 text-xs text-primary/60">{doc.hint}</span>
+              <span className="shrink-0 text-xs text-primary/75">{doc.hint}</span>
               <input
                 type="file"
                 accept={DOCUMENT_RULES[doc.kind].accept}
@@ -213,7 +213,7 @@ function SetupForm() {
       <button
         type="submit"
         disabled={saving}
-        className="w-full rounded-xl bg-primary py-3 text-sm font-semibold text-card hover:bg-primary-hover disabled:opacity-60"
+        className="w-full rounded-xl bg-cta py-3 text-sm font-semibold text-white hover:bg-cta-hover disabled:opacity-60"
       >
         {saving ? t('Wird hochgeladen…', 'جارٍ الرفع…', 'Uploading…') : t('Konto einrichten', 'إعداد الحساب', 'Set up account')}
       </button>

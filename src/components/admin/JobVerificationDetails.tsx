@@ -50,8 +50,8 @@ const mapLink = (lat: number | null, lng: number | null) =>
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-[12px] text-[#4B5563]">{label}</dt>
-      <dd className="break-words text-sm font-medium text-[#1A4D2E]">{children}</dd>
+      <dt className="text-[12px] text-deep-green/75">{label}</dt>
+      <dd className="break-words text-sm font-medium text-deep-green">{children}</dd>
     </div>
   )
 }
@@ -74,14 +74,14 @@ export default function JobVerificationDetails({ requestId }: { requestId: strin
   }, [requestId])
 
   if (error) return <p className="text-sm text-danger">{error}</p>
-  if (!data) return <p className="text-sm text-[#4B5563]">Lade…</p>
+  if (!data) return <p className="text-sm text-deep-green/75">Lade…</p>
   const v = data.verification
 
   return (
     <div className="space-y-4">
       <NoPhotoNotice />
       {!v ? (
-        <p className="text-sm text-[#4B5563]">Noch kein Abschluss-Code / لا يوجد رمز بعد (wird spätestens bei „Ich bin da“ erstellt und an den Kunden gesendet).</p>
+        <p className="text-sm text-deep-green/75">Noch kein Abschluss-Code / لا يوجد رمز بعد (wird spätestens bei „Ich bin da“ erstellt und an den Kunden gesendet).</p>
       ) : (
         <>
           <dl className="grid gap-3 sm:grid-cols-2">
@@ -119,13 +119,13 @@ export default function JobVerificationDetails({ requestId }: { requestId: strin
           </dl>
           {v.signature_data && (
             // eslint-disable-next-line @next/next/no-img-element -- data URL of the stored signature
-            <img src={v.signature_data} alt="Unterschrift des Kunden" className="h-28 w-full rounded-lg border border-[#1A4D2E]/10 bg-[#FFFFFF] object-contain" />
+            <img src={v.signature_data} alt="Unterschrift des Kunden" className="h-28 w-full rounded-lg border border-deep-green/10 bg-white object-contain" />
           )}
         </>
       )}
 
       {data.payout && (
-        <dl className="grid grid-cols-2 gap-3 rounded-[12px] bg-[#DCFCE7] p-3 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-3 rounded-[12px] bg-success-soft p-3 sm:grid-cols-4">
           <Row label="Brutto / الإجمالي">{euro(data.payout.gross_amount)}</Row>
           <Row label={`Provision ${data.payout.commission_percent}%`}>{euro(data.payout.commission_amount)}</Row>
           <Row label="Netto / الصافي">{euro(data.payout.net_amount)}</Row>
@@ -135,11 +135,11 @@ export default function JobVerificationDetails({ requestId }: { requestId: strin
 
       {data.events.length > 0 && (
         <div>
-          <h4 className="mb-1 text-[12px] font-semibold uppercase tracking-wide text-[#4B5563]">Protokoll / السجل</h4>
-          <ul className="space-y-1 text-[13px] text-[#1A4D2E]">
+          <h4 className="mb-1 text-[12px] font-semibold uppercase tracking-wide text-deep-green/75">Protokoll / السجل</h4>
+          <ul className="space-y-1 text-[13px] text-deep-green">
             {data.events.map((e, i) => (
               <li key={i} className="flex flex-wrap gap-x-2">
-                <span className="text-[#4B5563]">{dt(e.created_at)}</span>
+                <span className="text-deep-green/75">{dt(e.created_at)}</span>
                 <span className="font-medium">{EVENT_LABELS[e.event] ?? e.event}</span>
                 {e.distance_m !== null && <span>{Math.round(e.distance_m)} m</span>}
               </li>

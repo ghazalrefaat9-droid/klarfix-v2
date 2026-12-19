@@ -83,15 +83,15 @@ export default function SliderPicker({
               onChange={(e) => onManualChange(e.target.value.replace(/\D/g, '').slice(0, config.maxDigits))}
               aria-invalid={showManualError && manualInvalid}
               aria-describedby={`${manualId}-help`}
-              className={`mt-1 w-full rounded-lg border bg-card py-2 pl-3 pr-20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 ${
-                showManualError && manualInvalid ? 'border-danger focus:border-danger' : 'border-primary/20 focus:border-primary'
+              className={`mt-1 w-full rounded-lg border bg-card py-2 pl-3 pr-20 text-sm focus:outline-none focus:ring-2 focus:ring-teal ${
+                showManualError && manualInvalid ? 'border-danger focus:border-danger' : 'border-primary/20 focus:border-teal'
               }`}
             />
             <span className="pointer-events-none absolute right-3 top-1/2 mt-0.5 -translate-y-1/2 text-sm font-semibold text-primary/70">
               {unit}
             </span>
           </div>
-          <p id={`${manualId}-help`} className="text-xs text-primary/60">
+          <p id={`${manualId}-help`} className="text-xs text-primary/75">
             {manualHelp}
           </p>
           {showManualError && manualInvalid && (
@@ -102,7 +102,7 @@ export default function SliderPicker({
           <button
             type="button"
             onClick={() => onManualChange(null)}
-            className="text-sm font-semibold text-primary underline-offset-2 hover:underline"
+            className="text-sm font-semibold text-teal underline-offset-2 hover:text-teal-hover hover:underline"
           >
             {t('← Zurück zum Slider', '→ العودة إلى المنزلق', '← Back to slider')}
           </button>
@@ -121,7 +121,7 @@ export default function SliderPicker({
             className="h-2 w-full cursor-pointer"
           />
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs text-primary/60" aria-hidden="true">
+            <span className="text-xs text-primary/75" aria-hidden="true">
               {config.min}–{config.max} {unit}
             </span>
             <button

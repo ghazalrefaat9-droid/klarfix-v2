@@ -73,10 +73,10 @@ const VIEW_TITLES: Record<PartnerView, string> = {
 }
 
 const inputClass =
-  'mt-1 min-h-[44px] w-full rounded-xl border border-[#1A4D2E]/15 bg-[#FFFFFF] px-3 py-2 text-sm text-[#1A4D2E] focus:border-[#1A4D2E] focus:outline-none focus:ring-2 focus:ring-[#1A4D2E]/15'
+  'mt-1 min-h-[44px] w-full rounded-xl border border-deep-green/15 bg-white px-3 py-2 text-sm text-deep-green focus:border-deep-green focus:outline-none focus:ring-2 focus:ring-teal/30'
 
 const actionButton =
-  'flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5F5F0] py-2.5 text-[12px] font-medium text-[#1A4D2E] transition hover:bg-[#ECECE4] disabled:opacity-50'
+  'flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-mint py-2.5 text-[12px] font-medium text-deep-green transition hover:bg-deep-green/10 disabled:opacity-50'
 
 const formatDate = (iso: string | null) => (iso ? new Date(iso).toLocaleString('de-DE') : '–')
 
@@ -93,20 +93,20 @@ async function callApi(path: string, method: 'PUT' | 'DELETE' | 'POST', body?: u
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   return (
-    <div className="fixed inset-0 z-[9999] flex items-end justify-center bg-[#0F2A1D]/50 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[9999] flex items-end justify-center bg-deep-green/50 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
-        className="max-h-[92vh] w-full overflow-y-auto rounded-t-[24px] bg-[#FFFAF5] p-6 shadow-2xl sm:max-w-md sm:rounded-[20px]"
+        className="max-h-[92vh] w-full overflow-y-auto rounded-t-[24px] bg-white p-6 shadow-2xl sm:max-w-md sm:rounded-[20px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 className="text-lg font-bold text-[#1A4D2E]">{title}</h2>
+          <h2 className="text-lg font-bold text-deep-green">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Schließen"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1A4D2E]/70 hover:bg-[#1A4D2E]/5"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-deep-green/70 hover:bg-deep-green/5"
           >
             <X className="h-5 w-5" />
           </button>
@@ -135,7 +135,7 @@ export function ModalButtons({
       <button
         type="button"
         onClick={onCancel}
-        className="min-h-[44px] flex-1 rounded-xl bg-[#F5F5F0] py-3 text-sm font-medium text-[#1A4D2E] hover:bg-[#ECECE4]"
+        className="min-h-[44px] flex-1 rounded-xl bg-mint py-3 text-sm font-medium text-deep-green hover:bg-deep-green/10"
       >
         Abbrechen
       </button>
@@ -143,8 +143,8 @@ export function ModalButtons({
         type={onConfirm ? 'button' : 'submit'}
         onClick={onConfirm}
         disabled={busy}
-        className={`min-h-[44px] flex-1 rounded-xl py-3 text-sm font-bold text-[#FFFFFF] disabled:opacity-60 ${
-          danger ? 'bg-danger hover:bg-danger-hover' : 'bg-[#1A4D2E] hover:bg-[#143D24]'
+        className={`min-h-[44px] flex-1 rounded-xl py-3 text-sm font-bold text-white disabled:opacity-60 ${
+          danger ? 'bg-danger hover:bg-danger-hover' : 'bg-deep-green hover:bg-teal'
         }`}
       >
         {busy ? 'Bitte warten…' : confirmLabel}
@@ -184,7 +184,7 @@ function EditDialog({ partner, busy, onClose, onSave }: { partner: AdminPartner;
 
   return (
     <Modal title="Partner bearbeiten" onClose={onClose}>
-      <form onSubmit={submit} className="space-y-4 text-[#1A4D2E]">
+      <form onSubmit={submit} className="space-y-4 text-deep-green">
         <label className="block text-sm font-medium">
           Firmenname *
           <input required value={form.company_name} onChange={(e) => set('company_name', e.target.value)} className={inputClass} />
@@ -233,7 +233,7 @@ function EditDialog({ partner, busy, onClose, onSave }: { partner: AdminPartner;
             <option value="verified">Verifiziert</option>
             <option value="pending">Ausstehend</option>
           </select>
-          <span className="mt-1 block text-xs text-[#4B5563]">Hier wird keine Annahme-E-Mail gesendet – dafür „Verifizieren“ auf der Karte nutzen.</span>
+          <span className="mt-1 block text-xs text-deep-green/75">Hier wird keine Annahme-E-Mail gesendet – dafür „Verifizieren“ auf der Karte nutzen.</span>
         </label>
         <fieldset>
           <legend className="text-sm font-medium">Leistungen</legend>
@@ -261,11 +261,11 @@ function BlockDialog({ partner, busy, onClose, onConfirm }: { partner: AdminPart
   const [reason, setReason] = useState('')
   return (
     <Modal title="Partner blockieren?" onClose={onClose}>
-      <p className="text-sm text-[#4B5563]">
-        <span className="font-semibold text-[#1A4D2E]">{partner.company_name}</span> kann sich danach nicht mehr anmelden und
+      <p className="text-sm text-deep-green/75">
+        <span className="font-semibold text-deep-green">{partner.company_name}</span> kann sich danach nicht mehr anmelden und
         erscheint nicht mehr bei der Partner-Zuweisung.
       </p>
-      <label className="mt-4 block text-sm font-medium text-[#1A4D2E]">
+      <label className="mt-4 block text-sm font-medium text-deep-green">
         Grund (optional)
         <textarea rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} className={inputClass} />
       </label>
@@ -322,7 +322,7 @@ function PartnerCard({
   const initial = (p.company_name.trim()[0] ?? '?').toUpperCase()
 
   return (
-    <li className="min-w-0 rounded-[20px] bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
+    <li className="min-w-0 rounded-[20px] bg-white p-4 shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)]">
       <div
         className={`flex gap-3 ${onOpen ? 'cursor-pointer' : ''}`}
         onClick={onOpen}
@@ -330,24 +330,24 @@ function PartnerCard({
         tabIndex={onOpen ? 0 : undefined}
         onKeyDown={(e) => onOpen && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen())}
       >
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8FBC8F] text-base font-bold text-[#FFFFFF]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal text-base font-bold text-white">
           {initial}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="max-w-full truncate font-bold text-[#1A4D2E]">{p.company_name}</h3>
+            <h3 className="max-w-full truncate font-bold text-deep-green">{p.company_name}</h3>
             {p.verified ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-semibold text-[#166534]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success">
                 <ShieldCheck className="h-3.5 w-3.5" /> Verifiziert
               </span>
             ) : (
-              <span className="rounded-full bg-[#F2E7E0] px-2 py-0.5 text-[11px] font-semibold text-[#A65F33]">Ausstehend</span>
+              <span className="rounded-full bg-warning-soft px-2 py-0.5 text-[11px] font-semibold text-warning">Ausstehend</span>
             )}
             {p.hourly_rate !== null && (
-              <span className="rounded-full bg-[#F5F5F0] px-2 py-0.5 text-[11px] font-medium text-[#4B5563]">{p.hourly_rate} €/Std.</span>
+              <span className="rounded-full bg-mint px-2 py-0.5 text-[11px] font-medium text-deep-green/75">{p.hourly_rate} €/Std.</span>
             )}
           </div>
-          <div className="mt-1.5 space-y-1 text-[13px] text-[#4B5563]">
+          <div className="mt-1.5 space-y-1 text-[13px] text-deep-green/75">
             <p className="flex min-w-0 items-center gap-2">
               <Mail className="h-3.5 w-3.5 shrink-0" size={14} />
               <span className="truncate">{p.email}</span>
@@ -373,7 +373,7 @@ function PartnerCard({
         </p>
       )}
       {view === 'trash' && (
-        <p className="mt-3 rounded-xl bg-[#F5F5F0] px-3 py-2 text-xs text-[#4B5563]">
+        <p className="mt-3 rounded-xl bg-mint px-3 py-2 text-xs text-deep-green/75">
           Gelöscht am {formatDate(p.deleted_at)}
           {p.deleted_reason ? ` – ${p.deleted_reason}` : ''}
         </p>
@@ -384,7 +384,7 @@ function PartnerCard({
           type="button"
           onClick={onVerify}
           disabled={busy}
-          className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#1A4D2E] text-[13px] font-semibold text-[#FFFFFF] hover:bg-[#143D24] disabled:opacity-60"
+          className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-deep-green text-[13px] font-semibold text-white hover:bg-teal disabled:opacity-60"
         >
           <ShieldCheck className="h-4 w-4" /> Verifizieren & Annahme-E-Mail senden
         </button>
@@ -394,11 +394,11 @@ function PartnerCard({
         <button
           type="button"
           onClick={onChat}
-          className="relative mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#1A4D2E] text-[13px] font-semibold text-[#FFFFFF] hover:bg-[#143D24]"
+          className="relative mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-deep-green text-[13px] font-semibold text-white hover:bg-teal"
         >
           <MessageCircle className="h-4 w-4" /> Chat
           {unread > 0 && (
-            <span className="ms-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1.5 text-[11px] font-bold text-[#FFFFFF]">
+            <span className="ms-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1.5 text-[11px] font-bold text-white">
               {unread > 99 ? '99+' : unread}
             </span>
           )}
@@ -573,10 +573,10 @@ export function PartnerList({
     <div>
       <SearchInput value={search} onChange={setSearch} label="Partner suchen nach Firma, Stadt oder PLZ" />
 
-      {message && <p className="mt-3 rounded-xl bg-[#FFFFFF] p-3 text-sm text-[#1A4D2E] shadow-[0_2px_10px_rgba(0,0,0,0.05)]">{message}</p>}
+      {message && <p className="mt-3 rounded-xl bg-white p-3 text-sm text-deep-green shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)]">{message}</p>}
 
       {loading ? (
-        <p className="mt-6 text-center text-sm text-[#4B5563]">Lade…</p>
+        <p className="mt-6 text-center text-sm text-deep-green/75">Lade…</p>
       ) : visible.length === 0 && query.trim() ? (
         <div className="mt-4">
           <SearchFeedback
@@ -588,18 +588,18 @@ export function PartnerList({
           />
         </div>
       ) : visible.length === 0 ? (
-        <div className="mt-4 flex flex-col items-center rounded-[20px] bg-[#FFFAF5] px-6 py-10 text-center shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#A8D5A2]/50 text-[#1A4D2E]">
+        <div className="mt-4 flex flex-col items-center rounded-[20px] bg-white px-6 py-10 text-center shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)]">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-mint text-teal">
             <Users className="h-6 w-6" />
           </div>
-          <p className="mt-3 font-semibold text-[#1A4D2E]">
+          <p className="mt-3 font-semibold text-deep-green">
             {view === 'trash'
               ? 'Keine Partner im Papierkorb'
               : view === 'blocked'
                 ? 'Keine blockierten Partner'
                 : 'Keine aktiven Partner'}
           </p>
-          <p className="mt-1 text-[13px] text-[#4B5563]">Hier erscheinen Partner, sobald es welche gibt.</p>
+          <p className="mt-1 text-[13px] text-deep-green/75">Hier erscheinen Partner, sobald es welche gibt.</p>
         </div>
       ) : (
         <>
@@ -639,8 +639,8 @@ export function PartnerList({
       )}
       {dialog?.kind === 'trash' && (
         <Modal title="In Papierkorb verschieben?" onClose={() => setDialog(null)}>
-          <p className="text-sm text-[#4B5563]">
-            <span className="font-semibold text-[#1A4D2E]">{dialog.partner.company_name}</span> wird in den Papierkorb verschoben und
+          <p className="text-sm text-deep-green/75">
+            <span className="font-semibold text-deep-green">{dialog.partner.company_name}</span> wird in den Papierkorb verschoben und
             kann dort wiederhergestellt werden.
           </p>
           <ModalButtons onCancel={() => setDialog(null)} confirmLabel="Verschieben" danger busy={busy} onConfirm={() => trash(dialog.partner)} />
@@ -665,8 +665,8 @@ export function PartnerList({
       )}
       {dialog?.kind === 'hardDelete' && (
         <Modal title="Endgültig löschen?" onClose={() => setDialog(null)}>
-          <p className="text-sm text-[#4B5563]">
-            <span className="font-semibold text-[#1A4D2E]">{dialog.partner.company_name}</span> ({dialog.partner.email}) wird
+          <p className="text-sm text-deep-green/75">
+            <span className="font-semibold text-deep-green">{dialog.partner.company_name}</span> ({dialog.partner.email}) wird
             vollständig aus der Datenbank entfernt. Das kann nicht rückgängig gemacht werden. Zugewiesene Anfragen werden wieder
             freigegeben.
           </p>
@@ -680,7 +680,7 @@ export function PartnerList({
         </Modal>
       )}
       {dialog && dialogError && (
-        <p role="alert" className="fixed inset-x-4 top-4 z-[10000] mx-auto max-w-md rounded-xl bg-danger p-3 text-center text-sm font-medium text-[#FFFFFF] shadow-lg">
+        <p role="alert" className="fixed inset-x-4 top-4 z-[10000] mx-auto max-w-md rounded-xl bg-danger p-3 text-center text-sm font-medium text-white shadow-lg">
           {dialogError}
         </p>
       )}
@@ -704,20 +704,20 @@ export default function PartnersManager({ view }: { view: PartnerView }) {
     init()
   }, [router])
 
-  if (!ready) return <div className="min-h-screen bg-[#E6F1E6] p-8 text-center text-[#4B5563]">Lade…</div>
+  if (!ready) return <div className="min-h-screen bg-mint p-8 text-center text-deep-green/75">Lade…</div>
 
   return (
-    <div className="min-h-screen bg-[#E6F1E6]">
+    <div className="min-h-screen bg-mint">
       <main className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
         <div className="mb-5 flex items-center gap-3">
           <Link
             href="/admin/dashboard"
             aria-label="Zurück zum Dashboard"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFFFFF] text-[#1A4D2E] shadow-[0_2px_10px_rgba(0,0,0,0.05)] hover:bg-[#F5F5F0]"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-deep-green shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)] hover:bg-mint"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <h1 className="min-w-0 flex-1 truncate text-2xl font-bold text-[#1A4D2E]">{VIEW_TITLES[view]}</h1>
+          <h1 className="min-w-0 flex-1 truncate text-2xl font-bold text-deep-green">{VIEW_TITLES[view]}</h1>
           <AdminNotifications />
         </div>
         <PartnerList initialView={view} />

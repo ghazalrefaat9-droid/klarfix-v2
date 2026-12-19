@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import PasswordInput from '@/components/PasswordInput'
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-primary/20 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30'
+  'mt-1 w-full rounded-lg border border-primary/20 px-3 py-2 text-sm focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30'
 
 type Loaded = { email: string; companyName: string; contactEmail: string; commissionPercent?: number }
 

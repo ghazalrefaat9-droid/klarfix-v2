@@ -26,17 +26,17 @@ export default function PayoutsList({ onOpenRequest }: { onOpenRequest: (request
     load()
   }, [])
 
-  const card = 'rounded-[20px] bg-[#FFFFFF] shadow-[0_2px_10px_rgba(0,0,0,0.05)]'
+  const card = 'rounded-[20px] bg-white shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)]'
   if (error) return <p className={`${card} p-4 text-sm text-danger`}>{error}</p>
-  if (!data) return <p className="text-center text-[#4B5563]">Lade…</p>
+  if (!data) return <p className="text-center text-deep-green/75">Lade…</p>
 
   return (
     <div className="space-y-4">
       <div className={`${card} p-5`}>
-        <h2 className="flex items-center gap-2 text-lg font-bold text-[#1A4D2E]">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-deep-green">
           <Wallet className="h-5 w-5" /> Auszahlungen / المدفوعات
         </h2>
-        <p className="mt-1 text-sm text-[#4B5563]">
+        <p className="mt-1 text-sm text-deep-green/75">
           Nach Unterschrift des Kunden automatisch freigegeben · Provision aktuell {data.commissionPercent}% (Einstellungen)
         </p>
         <NoPhotoNotice className="mt-3" />
@@ -46,20 +46,20 @@ export default function PayoutsList({ onOpenRequest }: { onOpenRequest: (request
             ['Provision / العمولة', data.totals.commission],
             ['Netto an Partner / الصافي', data.totals.net],
           ].map(([label, value]) => (
-            <div key={label as string} className="rounded-[12px] bg-[#F5F5F0] p-3">
-              <dt className="text-[12px] text-[#4B5563]">{label}</dt>
-              <dd className="text-lg font-bold text-[#1A4D2E]">{euro(value as number)}</dd>
+            <div key={label as string} className="rounded-[12px] bg-mint p-3">
+              <dt className="text-[12px] text-deep-green/75">{label}</dt>
+              <dd className="text-lg font-bold text-deep-green">{euro(value as number)}</dd>
             </div>
           ))}
         </dl>
       </div>
 
       {data.payouts.length === 0 ? (
-        <p className={`${card} p-8 text-center text-[#4B5563]`}>Noch keine freigegebenen Auszahlungen.</p>
+        <p className={`${card} p-8 text-center text-deep-green/75`}>Noch keine freigegebenen Auszahlungen.</p>
       ) : (
         <div className={`${card} overflow-x-auto`}>
-          <table className="w-full min-w-[760px] text-sm text-[#1A4D2E]">
-            <thead className="border-b border-[#1A4D2E]/10 bg-[#F5F5F0] text-[12px] uppercase tracking-wide text-[#4B5563]">
+          <table className="w-full min-w-[760px] text-sm text-deep-green">
+            <thead className="border-b border-deep-green/10 bg-mint text-[12px] uppercase tracking-wide text-deep-green/75">
               <tr>
                 <th className="px-4 py-3 text-start">Datum</th>
                 <th className="px-4 py-3 text-start">Partner</th>
@@ -70,9 +70,9 @@ export default function PayoutsList({ onOpenRequest }: { onOpenRequest: (request
                 <th className="px-4 py-3 text-start">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1A4D2E]/5">
+            <tbody className="divide-y divide-deep-green/5">
               {data.payouts.map((p) => (
-                <tr key={p.request_id} onClick={() => onOpenRequest(p.request_id)} className="cursor-pointer hover:bg-[#F5F5F0]">
+                <tr key={p.request_id} onClick={() => onOpenRequest(p.request_id)} className="cursor-pointer hover:bg-mint">
                   <td className="whitespace-nowrap px-4 py-3">{new Date(p.released_at).toLocaleDateString('de-DE')}</td>
                   <td className="px-4 py-3 font-medium">{p.partner_name}</td>
                   <td className="px-4 py-3">
@@ -85,7 +85,7 @@ export default function PayoutsList({ onOpenRequest }: { onOpenRequest: (request
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-end font-bold">{euro(p.net_amount)}</td>
                   <td className="px-4 py-3">
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${p.status === 'price_missing' ? 'bg-[#FEE2E2] text-[#991B1B]' : 'bg-[#DCFCE7] text-[#166534]'}`}>
+                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${p.status === 'price_missing' ? 'bg-danger-soft text-danger-strong' : 'bg-success-soft text-success'}`}>
                       {STATUS[p.status]}
                     </span>
                   </td>

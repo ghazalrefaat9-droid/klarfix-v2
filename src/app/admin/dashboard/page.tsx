@@ -39,6 +39,7 @@ import PayoutsList from '@/components/admin/PayoutsList'
 import { BackButton, LogoutButton } from '@/components/DashboardNav'
 import RequestsChart from '@/components/admin/RequestsChart'
 import { DashboardIcon } from '@/components/IconBadge'
+import { BRAND } from '@/lib/brand'
 import { markAdminNotificationRead, refreshAdminNotifications } from '@/lib/notificationsClient'
 
 type DeepLink = { kind: 'request' | 'offers' | 'chat' | 'partner' | 'unread'; id: string }
@@ -92,19 +93,19 @@ type PartnerOption = { id: string; company_name: string }
 type Tab = 'start' | 'requests' | 'partners' | 'media' | 'stats' | 'payouts'
 
 const STATUS: Record<string, { label: string; className: string }> = {
-  new: { label: 'Neu', className: 'bg-[#F2E7E0] text-[#A65F33]' },
-  assigned: { label: 'Zugewiesen', className: 'bg-[#DBEAFE] text-[#1E40AF]' },
-  offer_sent: { label: 'Angebot gesendet', className: 'bg-[#EDE9FE] text-[#5B21B6]' },
-  offer_accepted: { label: 'Bestätigt', className: 'bg-[#DCFCE7] text-[#166534]' },
-  offer_rejected: { label: 'Angebot abgelehnt', className: 'bg-[#FEE2E2] text-[#991B1B]' },
-  in_progress: { label: 'Partner vor Ort', className: 'bg-[#DBEAFE] text-[#1E40AF]' },
-  done: { label: 'Abgeschlossen', className: 'bg-[#F5F5F0] text-[#4B5563]' },
+  new: { label: 'Neu', className: 'bg-peach text-deep-green' },
+  assigned: { label: 'Zugewiesen', className: 'bg-info-soft text-info' },
+  offer_sent: { label: 'Angebot gesendet', className: 'bg-category-soft text-category' },
+  offer_accepted: { label: 'Bestätigt', className: 'bg-success-soft text-success' },
+  offer_rejected: { label: 'Angebot abgelehnt', className: 'bg-danger-soft text-danger-strong' },
+  in_progress: { label: 'Partner vor Ort', className: 'bg-info-soft text-info' },
+  done: { label: 'Abgeschlossen', className: 'bg-mint text-deep-green/75' },
 }
 
 const formatEuro = (v: number | null) =>
   v === null || v === undefined ? null : new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(Number(v))
 
-const card = 'rounded-[20px] bg-[#FFFFFF] shadow-[0_2px_10px_rgba(0,0,0,0.05)]'
+const card = 'rounded-[20px] bg-white shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)]'
 const yesNo = (v: boolean | null) => (v === null || v === undefined ? null : v ? 'Ja' : 'Nein')
 const listText = (v: string[] | null) => (v && v.length > 0 ? v.join(', ') : null)
 const formatDate = (iso: string | null) => (iso ? new Date(iso).toLocaleString('de-DE') : null)
@@ -123,23 +124,23 @@ function DetailModal({
   children: ReactNode
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#0F2A1D]/50 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-deep-green/50 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[24px] bg-[#FFFAF5] p-6 shadow-2xl sm:rounded-[20px]"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[24px] bg-white p-6 shadow-2xl sm:rounded-[20px]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-5 flex items-start justify-between gap-4 border-b border-[#1A4D2E]/10 pb-4">
+        <div className="mb-5 flex items-start justify-between gap-4 border-b border-deep-green/10 pb-4">
           <div className="min-w-0">
-            <h2 className="break-words text-xl font-bold text-[#1A4D2E]">{title}</h2>
-            {subtitle && <p className="text-sm text-[#4B5563]">{subtitle}</p>}
+            <h2 className="break-words text-xl font-bold text-deep-green">{title}</h2>
+            {subtitle && <p className="text-sm text-deep-green/75">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Schließen"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1A4D2E]/70 hover:bg-[#1A4D2E]/5"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-deep-green/70 hover:bg-deep-green/5"
           >
             <X className="h-5 w-5" />
           </button>
@@ -154,8 +155,8 @@ function DetailModal({
 function DetailSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#4B5563]">{title}</h3>
-      <dl className="grid gap-3 rounded-[16px] bg-[#FFFFFF] p-4 text-sm sm:grid-cols-2">{children}</dl>
+      <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-deep-green/75">{title}</h3>
+      <dl className="grid gap-3 rounded-[16px] bg-mint p-4 text-sm sm:grid-cols-2">{children}</dl>
     </section>
   )
 }
@@ -163,8 +164,8 @@ function DetailSection({ title, children }: { title: string; children: ReactNode
 function DetailField({ label, value, wide }: { label: string; value?: string | null; wide?: boolean }) {
   return (
     <div className={wide ? 'sm:col-span-2' : undefined}>
-      <dt className="text-[#4B5563]">{label}</dt>
-      <dd className="break-words whitespace-pre-line font-medium text-[#1A4D2E]">{value || '–'}</dd>
+      <dt className="text-deep-green/75">{label}</dt>
+      <dd className="break-words whitespace-pre-line font-medium text-deep-green">{value || '–'}</dd>
     </div>
   )
 }
@@ -190,14 +191,14 @@ function QuickAction({
   href?: string
   onClick?: () => void
 }) {
-  const className = `relative flex h-full flex-col items-start overflow-visible rounded-[22px] bg-[#FFFFFF] p-3.5 text-left shadow-[0_12px_32px_-14px_rgba(27,67,50,0.22)] transition hover:-translate-y-1 hover:shadow-[0_18px_36px_-14px_rgba(27,67,50,0.3)] sm:p-5 ${
-    active ? 'ring-2 ring-[#1B4332]' : ''
+  const className = `relative flex h-full flex-col items-start overflow-visible rounded-[22px] bg-white p-3.5 text-left shadow-[0_12px_32px_-14px_color-mix(in_srgb,var(--color-deep-green)_22%,transparent)] transition hover:-translate-y-1 hover:shadow-[0_18px_36px_-14px_color-mix(in_srgb,var(--color-deep-green)_30%,transparent)] sm:p-5 ${
+    active ? 'ring-2 ring-teal' : ''
   }`
   const content = (
     <>
       {badge && (
         <span
-          className="absolute end-2 top-2 flex h-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold leading-none text-[#FFFFFF]"
+          className="absolute end-2 top-2 flex h-5 items-center justify-center rounded-full px-1.5 text-[10px] font-bold leading-none text-white"
           style={{ background: badgeColor ?? color }}
         >
           {badge}
@@ -205,10 +206,10 @@ function QuickAction({
       )}
       <DashboardIcon icon={Icon} color={color} />
       {/* Fixed line-heights + 2-line min-heights keep all tiles aligned in the grid. */}
-      <span className="mt-3 line-clamp-2 min-h-[36px] text-[13px] font-bold leading-[18px] text-[#1B4332] sm:min-h-[44px] sm:text-base sm:leading-[22px]">
+      <span className="mt-3 line-clamp-2 min-h-[36px] text-[13px] font-bold leading-[18px] text-deep-green sm:min-h-[44px] sm:text-base sm:leading-[22px]">
         {label}
       </span>
-      <span className="mt-1 line-clamp-2 min-h-[30px] text-[11px] font-medium leading-[15px] text-[#4B5563] sm:min-h-[36px] sm:text-[13px] sm:leading-[18px]">
+      <span className="mt-1 line-clamp-2 min-h-[30px] text-[11px] font-medium leading-[15px] text-deep-green/75 sm:min-h-[36px] sm:text-[13px] sm:leading-[18px]">
         {subtitle}
       </span>
     </>
@@ -227,11 +228,11 @@ function QuickAction({
 function EmptyState({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className={`${card} flex flex-col items-center px-6 py-12 text-center`}>
-      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#A8D5A2]/50 text-[#1A4D2E]">
+      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-mint text-teal">
         <AlertCircle className="h-8 w-8" />
       </span>
-      <p className="mt-4 font-semibold text-[#1A4D2E]">{title}</p>
-      <p className="mt-1 max-w-xs text-[13px] text-[#4B5563]">{subtitle}</p>
+      <p className="mt-4 font-semibold text-deep-green">{title}</p>
+      <p className="mt-1 max-w-xs text-[13px] text-deep-green/75">{subtitle}</p>
     </div>
   )
 }
@@ -371,21 +372,21 @@ export default function AdminDashboardPage() {
   }
 
   if (loading) {
-    return <div className="min-h-screen bg-[#FFF9F5] p-8 text-center text-[#4B5563]">Lade…</div>
+    return <div className="min-h-screen bg-mint p-8 text-center text-deep-green/75">Lade…</div>
   }
 
   const partnerName = (id: string | null) => partners.find((p) => p.id === id)?.company_name ?? null
 
   return (
-    <div className="min-h-screen bg-[#FFF9F5]">
+    <div className="min-h-screen bg-mint">
       <main className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
         <BackButton onClick={() => (tab === 'start' ? router.push('/') : setTab('start'))} />
         <header className="mb-5 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[13px] font-medium text-[#4B5563]">
+            <p className="text-[13px] font-medium text-deep-green/75">
               {new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}
             </p>
-            <h1 className="text-2xl font-bold text-[#1B4332] sm:text-3xl">Admin-Dashboard</h1>
+            <h1 className="text-2xl font-bold text-deep-green sm:text-3xl">Admin-Dashboard</h1>
           </div>
           <AdminNotifications />
         </header>
@@ -399,12 +400,12 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setTab('partners')}
-                className="flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-2 rounded-lg bg-[#1B4332] px-4 text-sm font-semibold text-[#FFFFFF] hover:opacity-90"
+                className="flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-2 rounded-lg bg-deep-green px-4 text-sm font-semibold text-white hover:opacity-90"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" />
                 Nachrichten
                 {unreadMessages > 0 && (
-                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E85D5D] px-1.5 text-[11px] font-bold text-[#FFFFFF]">
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1.5 text-[11px] font-bold text-white">
                     {unreadMessages > 99 ? '99+' : unreadMessages}
                   </span>
                 )}
@@ -413,18 +414,18 @@ export default function AdminDashboardPage() {
             </div>
 
             <nav aria-label="Schnellzugriff" className="grid grid-cols-3 gap-3 sm:gap-5">
-              <QuickAction icon={FileText} label="Alle Anfragen" color="#1B4332" subtitle={`${requests.length} Anfragen`} onClick={() => setTab('requests')} />
+              <QuickAction icon={FileText} label="Alle Anfragen" color={BRAND.deepGreen} subtitle={`${requests.length} Anfragen`} onClick={() => setTab('requests')} />
               <QuickAction
                 icon={Inbox}
                 label="Partner-Anträge"
-                color="#E86A33"
+                color={BRAND.teal}
                 subtitle={`${acceptedApplications} aktiv • ${newApplications} neu`}
                 href="/admin/partner-applications"
               />
               <QuickAction
                 icon={Users}
                 label="Partner verwalten"
-                color="#14A090"
+                color={BRAND.teal}
                 subtitle={`${partners.length} Partner`}
                 onClick={() => setTab('partners')}
                 badge={unreadMessages > 0 ? `${unreadMessages} Nachr.` : null}
@@ -432,30 +433,30 @@ export default function AdminDashboardPage() {
               <QuickAction
                 icon={Clapperboard}
                 label="Medien-Freigabe"
-                color="#8B5CF6"
+                color={BRAND.teal}
                 subtitle="Videos & Fotos prüfen"
                 onClick={() => setTab('media')}
                 badge={pendingMedia > 0 ? String(pendingMedia) : null}
-                badgeColor="#E85D5D"
+                badgeColor="var(--color-danger)"
               />
-              <QuickAction icon={BarChart3} label="Stats" color="#2E9E5B" subtitle="Anfragen im Zeitverlauf" onClick={() => setTab('stats')} />
-              <QuickAction icon={Wallet} label="Auszahlungen" color="#166534" subtitle="Brutto · Provision · Netto" onClick={() => setTab('payouts')} />
+              <QuickAction icon={BarChart3} label="Stats" color={BRAND.teal} subtitle="Anfragen im Zeitverlauf" onClick={() => setTab('stats')} />
+              <QuickAction icon={Wallet} label="Auszahlungen" color={BRAND.teal} subtitle="Brutto · Provision · Netto" onClick={() => setTab('payouts')} />
               {/* One trash for both: deleted requests and deleted partners (/admin/trash shows both sections). */}
               <QuickAction
                 icon={Trash2}
                 label={`Papierkorb (${trashCount + partnerTrashCount})`}
-                color="#FFC53D"
+                color={BRAND.deepGreen}
                 subtitle="Anfragen & Partner"
                 href="/admin/trash"
               />
-              <QuickAction icon={Ban} label={`Blockiert (${blockedPartners})`} color="#E85D5D" subtitle="Gesperrte Partner" href="/admin/partners/blocked" />
-              <QuickAction icon={Download} label="Export Center" color="#2A9DCC" subtitle="Backup & Export" href="/admin/export" />
+              <QuickAction icon={Ban} label={`Blockiert (${blockedPartners})`} color="var(--color-danger)" subtitle="Gesperrte Partner" href="/admin/partners/blocked" />
+              <QuickAction icon={Download} label="Export Center" color={BRAND.deepGreen} subtitle="Backup & Export" href="/admin/export" />
             </nav>
           </>
         )}
 
         {message && (
-          <p className={`${card} mt-4 flex items-center gap-2 p-3 text-sm text-[#1A4D2E]`}>
+          <p className={`${card} mt-4 flex items-center gap-2 p-3 text-sm text-deep-green`}>
             <CheckCircle className="h-4 w-4 shrink-0" /> {message}
           </p>
         )}
@@ -470,7 +471,7 @@ export default function AdminDashboardPage() {
             ) : (
               <ul className="grid gap-3 lg:grid-cols-2">
                 {requests.map((r) => {
-                  const status = STATUS[r.status] ?? { label: r.status, className: 'bg-[#F5F5F0] text-[#4B5563]' }
+                  const status = STATUS[r.status] ?? { label: r.status, className: 'bg-mint text-deep-green/75' }
                   return (
                     <li key={r.id} className={`${card} min-w-0 p-4`}>
                       <div
@@ -482,8 +483,8 @@ export default function AdminDashboardPage() {
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <h3 className="truncate font-bold text-[#1A4D2E]">{r.service_type}</h3>
-                            <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[#4B5563]">
+                            <h3 className="truncate font-bold text-deep-green">{r.service_type}</h3>
+                            <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-deep-green/75">
                               <Calendar className="h-3.5 w-3.5" /> {new Date(r.created_at).toLocaleDateString('de-DE')}
                             </p>
                           </div>
@@ -491,7 +492,7 @@ export default function AdminDashboardPage() {
                             {status.label}
                           </span>
                         </div>
-                        <div className="mt-3 grid gap-1 text-[13px] text-[#4B5563] sm:grid-cols-2">
+                        <div className="mt-3 grid gap-1 text-[13px] text-deep-green/75 sm:grid-cols-2">
                           <p className="flex min-w-0 items-center gap-2">
                             <User className="h-3.5 w-3.5 shrink-0" />
                             <span className="truncate">{r.customer_name || '–'}</span>
@@ -521,7 +522,7 @@ export default function AdminDashboardPage() {
                           onClick={() => setOffersRequest(r)}
                         />
                         {r.status === 'offer_sent' && (
-                          <span className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#EDE9FE] px-3 text-[13px] font-semibold text-[#5B21B6]">
+                          <span className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-category-soft px-3 text-[13px] font-semibold text-category">
                             <Clock className="h-4 w-4" /> Warten auf Kunde
                           </span>
                         )}
@@ -531,7 +532,7 @@ export default function AdminDashboardPage() {
                           value={r.partner_id ?? ''}
                           onChange={(e) => assignPartner(r.id, e.target.value)}
                           aria-label="Partner zuweisen"
-                          className="min-h-[44px] min-w-0 flex-1 rounded-xl bg-[#F5F5F0] px-3 text-[13px] text-[#1A4D2E] focus:outline-none focus:ring-2 focus:ring-[#1A4D2E]/20"
+                          className="min-h-[44px] min-w-0 flex-1 rounded-xl bg-mint px-3 text-[13px] text-deep-green focus:outline-none focus:ring-2 focus:ring-teal"
                         >
                           <option value="">Partner zuweisen…</option>
                           {partners.map((p) => (
@@ -545,7 +546,7 @@ export default function AdminDashboardPage() {
                           onClick={() => setDeleteTarget(r)}
                           aria-label="In den Papierkorb verschieben"
                           title="In den Papierkorb verschieben"
-                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F0] text-[#4B5563] hover:bg-danger/10 hover:text-danger"
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mint text-deep-green/75 hover:bg-danger/10 hover:text-danger"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -588,7 +589,7 @@ export default function AdminDashboardPage() {
           onClick={() => setSettingsOpen(true)}
           aria-label="Einstellungen"
           title="Einstellungen"
-          className="fixed bottom-6 end-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#1A4D2E] text-[#FFFFFF] shadow-[0_6px_16px_rgba(0,0,0,0.15)] transition hover:-translate-y-0.5"
+          className="fixed bottom-6 end-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-deep-green text-white shadow-[0_6px_16px_color-mix(in_srgb,var(--color-deep-green)_15%,transparent)] transition hover:-translate-y-0.5"
         >
           <Settings className="h-5 w-5" />
         </button>
@@ -634,17 +635,17 @@ export default function AdminDashboardPage() {
                 <DetailField label="Nachricht" value={splitPhotos(detailRequest.message).text} wide />
               </DetailSection>
               <section>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#4B5563]">Fotos</h3>
-                <div className="rounded-[16px] bg-[#FFFFFF] p-4">
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-deep-green/75">Fotos</h3>
+                <div className="rounded-[16px] bg-mint p-4">
                   <RequestPhotos photos={splitPhotos(detailRequest.message).photos} />
                 </div>
               </section>
               {['offer_accepted', 'assigned', 'in_progress', 'done'].includes(detailRequest.status) && (
                 <section>
-                  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#4B5563]">
+                  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-deep-green/75">
                     Verifizierung (GPS · Timer · Code · Unterschrift) / التحقق
                   </h3>
-                  <div className="rounded-[16px] bg-[#FFFFFF] p-4">
+                  <div className="rounded-[16px] bg-mint p-4">
                     <JobVerificationDetails requestId={detailRequest.id} />
                   </div>
                 </section>
@@ -663,7 +664,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setDetailPartner(null)}
-                  className="min-h-[44px] rounded-xl bg-[#F5F5F0] px-5 font-medium text-[#1A4D2E] hover:bg-[#ECECE4]"
+                  className="min-h-[44px] rounded-xl bg-mint px-5 font-medium text-deep-green hover:bg-deep-green/10"
                 >
                   Schließen
                 </button>
@@ -671,7 +672,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => verifyPartner(detailPartner)}
-                    className="flex min-h-[44px] items-center gap-2 rounded-xl bg-[#E86A33] px-5 font-semibold text-[#FFFFFF] shadow-[0_10px_24px_-8px_rgba(232,106,51,0.65)] transition hover:-translate-y-0.5 hover:bg-[#CF5824]"
+                    className="flex min-h-[44px] items-center gap-2 rounded-xl bg-cta px-5 font-semibold text-white shadow-[0_10px_24px_-8px_color-mix(in_srgb,var(--color-cta)_65%,transparent)] transition hover:-translate-y-0.5 hover:bg-cta-hover"
                   >
                     <ShieldCheck className="h-4 w-4" /> Verifizieren
                   </button>
@@ -717,27 +718,27 @@ export default function AdminDashboardPage() {
               </DetailSection>
               <section>
                 <div className="mb-2 flex items-center gap-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#4B5563]">Dokumente</h3>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-deep-green/75">Dokumente</h3>
                   {detailPartner.license_url && detailPartner.insurance_url && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#DCFCE7] px-2.5 py-0.5 text-xs font-semibold text-[#166534]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-semibold text-success">
                       <CheckCircle className="h-3.5 w-3.5" /> Vollständig
                     </span>
                   )}
                 </div>
-                <ul className="divide-y divide-[#1A4D2E]/10 rounded-[16px] bg-[#FFFFFF] px-4 text-sm">
+                <ul className="divide-y divide-deep-green/10 rounded-[16px] bg-mint px-4 text-sm">
                   {[
                     { label: 'Gewerbe', url: detailPartner.license_url, missing: 'Kein Gewerbenachweis' },
                     { label: 'Haftpflicht', url: detailPartner.insurance_url, missing: 'Keine Haftpflichtversicherung' },
                     { label: 'Logo', url: detailPartner.logo_url, missing: 'Kein Logo (optional)' },
                   ].map((doc) => (
                     <li key={doc.label} className="flex min-h-[48px] items-center justify-between gap-3 py-2">
-                      <span className="font-medium text-[#1A4D2E]">{doc.label}</span>
+                      <span className="font-medium text-deep-green">{doc.label}</span>
                       {doc.url ? (
-                        <a href={doc.url} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1A4D2E] underline hover:opacity-80">
+                        <a href={doc.url} target="_blank" rel="noopener noreferrer" className="font-medium text-teal underline hover:opacity-80">
                           ✅ Öffnen
                         </a>
                       ) : (
-                        <span className="text-[#4B5563]">❌ {doc.missing}</span>
+                        <span className="text-deep-green/75">❌ {doc.missing}</span>
                       )}
                     </li>
                   ))}
@@ -751,7 +752,7 @@ export default function AdminDashboardPage() {
           <DetailModal title="Einstellungen" onClose={() => setSettingsOpen(false)}>
             <Link
               href="/admin/settings"
-              className="mb-5 flex min-h-[48px] items-center justify-between rounded-2xl bg-[#FFFFFF] px-4 font-semibold text-[#1B4332] shadow-[0_4px_14px_-6px_rgba(27,67,50,0.25)] transition hover:-translate-y-0.5"
+              className="mb-5 flex min-h-[48px] items-center justify-between rounded-2xl bg-white px-4 font-semibold text-deep-green shadow-[0_4px_14px_-6px_color-mix(in_srgb,var(--color-deep-green)_25%,transparent)] transition hover:-translate-y-0.5"
             >
               <span dir="auto">🔐 Export-PIN ändern · تغيير PIN للتصدير</span>
               <span aria-hidden>→</span>
@@ -765,8 +766,8 @@ export default function AdminDashboardPage() {
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-danger/10 text-danger">
               <Trash2 className="h-6 w-6" />
             </div>
-            <p className="text-center text-sm text-[#4B5563]">Die Anfrage wird in den Papierkorb verschoben und kann dort wiederhergestellt werden.</p>
-            <p className="mt-3 text-center text-xs text-[#4B5563]">
+            <p className="text-center text-sm text-deep-green/75">Die Anfrage wird in den Papierkorb verschoben und kann dort wiederhergestellt werden.</p>
+            <p className="mt-3 text-center text-xs text-deep-green/75">
               {deleteTarget.customer_name || deleteTarget.customer_email} · {deleteTarget.postcode}
             </p>
             <ModalButtons onCancel={() => setDeleteTarget(null)} confirmLabel="Verschieben" danger busy={deleting} onConfirm={confirmDelete} />

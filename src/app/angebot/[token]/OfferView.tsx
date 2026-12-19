@@ -105,7 +105,7 @@ export default function OfferView() {
             'This link has expired or the offer has already been answered.',
           )}
         </p>
-        <Link href="/" className="mt-6 inline-block rounded-full bg-primary px-6 py-3 font-semibold text-card hover:bg-primary-hover">
+        <Link href="/" className="mt-6 inline-block rounded-full bg-cta px-6 py-3 font-semibold text-white hover:bg-cta-hover">
           {t('Zur Startseite', 'إلى الصفحة الرئيسية', 'Go to homepage')}
         </Link>
       </main>
@@ -117,7 +117,7 @@ export default function OfferView() {
 
   return (
     <main className="mx-auto max-w-lg px-4 py-10">
-      <p className="text-sm font-medium uppercase tracking-wide text-primary/60">{t('Ihr Angebot', 'عرضك', 'Your offer')}</p>
+      <p className="text-sm font-medium uppercase tracking-wide text-primary/75">{t('Ihr Angebot', 'عرضك', 'Your offer')}</p>
       <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{offer.service_type}</h1>
 
       {offer.status !== 'offer_rejected' && (
@@ -159,7 +159,7 @@ export default function OfferView() {
         <ul className="mt-2 space-y-1.5 text-primary/80">
           {p.verified && (
             <li className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#166534]" />
+              <ShieldCheck className="h-4 w-4 text-teal" />
               {t('Geprüfter Partner (Gewerbe & Haftpflicht)', 'شريك موثَّق (رخصة تجارية وتأمين مسؤولية)', 'Verified partner (business licence & liability insurance)')}
             </li>
           )}
@@ -199,7 +199,7 @@ export default function OfferView() {
       )}
 
       {accepted ? (
-        <div className="mt-6 rounded-2xl bg-[#DCFCE7] p-5 text-[#166534]">
+        <div className="mt-6 rounded-2xl bg-mint p-5 text-teal">
           <p className="flex items-center gap-2 font-semibold">
             <CheckCircle2 className="h-5 w-5" /> {t('Angebot angenommen', 'تم قبول العرض', 'Offer accepted')}
           </p>
@@ -228,7 +228,7 @@ export default function OfferView() {
             type="button"
             onClick={() => decide('accept')}
             disabled={busy}
-            className="min-h-[52px] w-full rounded-full bg-primary px-6 text-lg font-semibold text-card hover:bg-primary-hover disabled:opacity-50"
+            className="min-h-[52px] w-full rounded-full bg-cta px-6 text-lg font-semibold text-white hover:bg-cta-hover disabled:opacity-50"
           >
             {t('Angebot annehmen', 'قبول العرض', 'Accept offer')}
           </button>
@@ -247,7 +247,7 @@ export default function OfferView() {
                   type="button"
                   onClick={() => decide('reject')}
                   disabled={busy}
-                  className="min-h-[44px] flex-1 rounded-full bg-danger font-medium text-[#FFFFFF] disabled:opacity-50"
+                  className="min-h-[44px] flex-1 rounded-full bg-danger font-medium text-white disabled:opacity-50"
                 >
                   {t('Ja, ablehnen', 'نعم، ارفض', 'Yes, decline')}
                 </button>

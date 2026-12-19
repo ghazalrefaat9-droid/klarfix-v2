@@ -42,7 +42,7 @@ export default function BewerbenDankePage() {
 
         <Link
           href="/"
-          className="mt-8 inline-block rounded-2xl bg-primary px-6 py-3 font-semibold text-card shadow-md hover:bg-primary-hover"
+          className="mt-8 inline-block rounded-2xl bg-cta px-6 py-3 font-semibold text-white shadow-md hover:bg-cta-hover"
         >
           {t('Zur Startseite', 'العودة إلى الصفحة الرئيسية', 'Back to home')}
         </Link>

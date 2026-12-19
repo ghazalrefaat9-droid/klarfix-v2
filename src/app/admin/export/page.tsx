@@ -88,24 +88,24 @@ export default function ExportPinGatePage() {
     }
   }
 
-  if (!isAdmin) return <div className={`${pageClass} p-8 text-center text-[#4B5563]`}>Lade…</div>
+  if (!isAdmin) return <div className={`${pageClass} p-8 text-center text-deep-green/75`}>Lade…</div>
 
   return (
     <div className={pageClass}>
       <main className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
         <header className="flex items-center justify-between gap-3">
-          <p className="text-2xl font-bold text-[#1B4332]">Admin-Dashboard</p>
+          <p className="text-2xl font-bold text-deep-green">Admin-Dashboard</p>
           <BackToAdmin />
         </header>
 
         <div className={`${cardClass} mx-auto mt-8 w-full max-w-md p-6 text-center sm:mt-12 sm:p-10`}>
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-[#2A9DCC]/15 text-[#2A9DCC]">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-teal/15 text-teal">
             <Lock className="h-8 w-8" />
           </span>
-          <h1 className="mt-4 text-2xl font-extrabold text-[#1B4332]" dir="auto">
+          <h1 className="mt-4 text-2xl font-extrabold text-deep-green" dir="auto">
             🔒 Export Center محمي
           </h1>
-          <p className="mt-1 text-sm text-[#4B5563]" dir="auto">
+          <p className="mt-1 text-sm text-deep-green/75" dir="auto">
             أدخل رمز PIN المكوّن من 4 أرقام
           </p>
 
@@ -128,7 +128,7 @@ export default function ExportPinGatePage() {
             />
 
             {(locked || error) && (
-              <p role="alert" dir="auto" className="mt-5 rounded-xl bg-[#E85D5D]/10 px-3 py-2 text-sm font-semibold text-[#E85D5D]">
+              <p role="alert" dir="auto" className="mt-5 rounded-xl bg-danger/10 px-3 py-2 text-sm font-semibold text-danger">
                 {locked ? `PIN غلط – 3 محاولات خاطئة. 🔒 مقفول لمدة 5 دقائق (${formatCountdown(lockUntil - now)})` : error}
               </p>
             )}

@@ -48,7 +48,7 @@ export default function DankePage() {
 
       <Link
         href="/"
-        className="mt-8 inline-block rounded-lg bg-primary px-6 py-3 font-semibold text-card hover:bg-primary-hover"
+        className="mt-8 inline-block rounded-lg bg-cta px-6 py-3 font-semibold text-white hover:bg-cta-hover"
       >
         {t('Zurück zur Startseite', 'العودة إلى الصفحة الرئيسية', 'Back to home')}
       </Link>

@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent, type PointerEvent } from 'react'
 import { Eraser } from 'lucide-react'
 import { useLang } from '@/components/LanguageProvider'
 import { CHECKLIST, type Checklist, type ChecklistKey } from '@/lib/verificationRules'
+import { BRAND_HEX } from '@/lib/brand'
 
 export type SignaturePayload = { signature: string; signerName: string; checklist: Checklist }
 
@@ -46,7 +47,7 @@ export default function SignatureForm({
     ctx.lineWidth = 3
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    ctx.strokeStyle = '#0F2A1D'
+    ctx.strokeStyle = BRAND_HEX.deepGreen
     ctx.beginPath()
     ctx.moveTo(x, y)
     ctx.lineTo(x + 0.1, y + 0.1)
@@ -103,14 +104,14 @@ export default function SignatureForm({
             <label
               key={c.key}
               className={`flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-lg border px-2 text-sm font-semibold transition ${
-                checked[c.key] ? 'border-[#166534] bg-[#DCFCE7] text-[#166534]' : 'border-primary/20 bg-[#FFFFFF] text-primary'
+                checked[c.key] ? 'border-teal bg-mint text-teal' : 'border-primary/20 bg-white text-primary'
               }`}
             >
               <input
                 type="checkbox"
                 checked={checked[c.key]}
                 onChange={(e) => setChecked((prev) => ({ ...prev, [c.key]: e.target.checked }))}
-                className="h-4 w-4 accent-[#166534]"
+                className="h-4 w-4 accent-teal"
               />
               {label(c)} {checked[c.key] ? '✓' : ''}
             </label>
@@ -125,7 +126,7 @@ export default function SignatureForm({
           onChange={(e) => setName(e.target.value)}
           maxLength={100}
           autoComplete="name"
-          className="mt-1 min-h-[44px] w-full rounded-lg border border-primary/20 bg-[#FFFFFF] px-3 py-2"
+          className="mt-1 min-h-[44px] w-full rounded-lg border border-primary/20 bg-white px-3 py-2"
         />
       </label>
 
@@ -146,7 +147,7 @@ export default function SignatureForm({
           onPointerCancel={end}
           onPointerLeave={end}
           aria-label={t('Unterschriftsfeld', 'حقل التوقيع', 'Signature field')}
-          className="block h-[160px] w-full touch-none rounded-lg border-2 border-dashed border-primary/30 bg-[#FFFFFF]"
+          className="block h-[160px] w-full touch-none rounded-lg border-2 border-dashed border-primary/30 bg-white"
         />
       </div>
 
@@ -159,7 +160,7 @@ export default function SignatureForm({
       <button
         type="submit"
         disabled={busy}
-        className="min-h-[48px] w-full rounded-lg bg-primary px-5 font-semibold text-card hover:bg-primary-hover disabled:opacity-50"
+        className="min-h-[48px] w-full rounded-lg bg-cta px-5 font-semibold text-white hover:bg-cta-hover disabled:opacity-50"
       >
         {busy ? t('Wird gespeichert…', 'جارٍ الحفظ…', 'Saving…') : t('Unterschreiben & abschließen', 'وقّع وأنهِ الطلب', 'Sign & complete')}
       </button>

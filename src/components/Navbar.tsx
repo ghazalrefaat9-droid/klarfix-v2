@@ -81,7 +81,7 @@ export default function Navbar() {
                 {l.label}
               </Link>
             ))}
-            <Link href="/buchen" className="rounded-full bg-[#C97A2E] px-5 py-2 text-card transition-colors hover:bg-[#B36A24]">
+            <Link href="/buchen" className="rounded-full bg-cta px-5 py-2 text-white transition-colors hover:bg-cta-hover">
               {cta}
             </Link>
           </nav>
@@ -92,9 +92,9 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-label={t('Sprache wählen', 'اختر اللغة', 'Choose language')}
               aria-expanded={open}
-              className={`${TOP_ICON_BUTTON} hover:border-primary hover:text-primary-hover`}
+              className={`${TOP_ICON_BUTTON} hover:border-teal hover:text-teal`}
             >
-              <TopIcon icon={Globe} strokeWidth={1.5} style={{ color: '#C97A2E' }} />
+              <TopIcon icon={Globe} strokeWidth={1.5} className="text-teal" />
             </button>
             {open && (
               <ul
@@ -112,7 +112,7 @@ export default function Navbar() {
                       className="flex w-full items-center justify-between px-3 py-2.5 text-start hover:bg-primary/5"
                     >
                       <span>{l.label}</span>
-                      {lang === l.code && <Check className="h-4 w-4 text-primary" />}
+                      {lang === l.code && <Check className="h-4 w-4 text-teal" />}
                     </button>
                   </li>
                 ))}

@@ -33,9 +33,9 @@ export type ChartMetric = {
 }
 
 const ADMIN_METRICS: ChartMetric[] = [
-  { key: 'total', label: 'Anfragen gesamt', color: '#1A4D2E', fill: '#A8D5A2', fillOpacity: 0.6, match: () => true },
-  { key: 'open', label: 'Offene Anfragen', color: '#E86A33', fill: '#E86A33', fillOpacity: 0.2, match: (s) => OPEN.has(s) },
-  { key: 'working', label: 'In Bearbeitung', color: '#2A9DCC', fill: '#2A9DCC', fillOpacity: 0.2, match: (s) => WORKING.has(s) },
+  { key: 'total', label: 'Anfragen gesamt', color: 'var(--color-deep-green)', fill: 'var(--color-teal)', fillOpacity: 0.3, match: () => true },
+  { key: 'open', label: 'Offene Anfragen', color: 'var(--color-chart-open)', fill: 'var(--color-chart-open)', fillOpacity: 0.2, match: (s) => OPEN.has(s) },
+  { key: 'working', label: 'In Bearbeitung', color: 'var(--color-chart-working)', fill: 'var(--color-chart-working)', fillOpacity: 0.2, match: (s) => WORKING.has(s) },
 ]
 
 type Point = { ts: number; [metric: string]: number }
@@ -123,10 +123,10 @@ export default function RequestsChart({
     <section className="mb-4">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold text-[#1A4D2E] sm:text-2xl">{title}</h2>
-          <p className="text-[13px] text-[#4B5563]">{subtitle}</p>
+          <h2 className="text-xl font-bold text-deep-green sm:text-2xl">{title}</h2>
+          <p className="text-[13px] text-deep-green/75">{subtitle}</p>
         </div>
-        <div role="tablist" aria-label="Zeitraum" className="flex gap-1 overflow-x-auto rounded-full bg-[#FFFFFF] p-1 shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
+        <div role="tablist" aria-label="Zeitraum" className="flex gap-1 overflow-x-auto rounded-full bg-white p-1 shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)]">
           {RANGES.map((r) => {
             const active = r.key === rangeKey
             return (
@@ -137,7 +137,7 @@ export default function RequestsChart({
                 aria-selected={active}
                 onClick={() => setRangeKey(r.key)}
                 className={`min-h-[36px] min-w-[40px] shrink-0 rounded-full px-3 text-[13px] font-semibold transition ${
-                  active ? 'bg-[#1A4D2E] text-[#FFFFFF]' : 'text-[#1A4D2E]/70 hover:bg-[#E6F1E6]'
+                  active ? 'bg-deep-green text-white' : 'text-deep-green/70 hover:bg-mint'
                 }`}
               >
                 {r.key}
@@ -147,9 +147,9 @@ export default function RequestsChart({
         </div>
       </div>
 
-      <div className="rounded-[20px] bg-[#FFFAF5] p-4 shadow-[0_2px_10px_rgba(0,0,0,0.05)] sm:p-5">
+      <div className="rounded-[20px] bg-white p-4 shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)] sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-bold text-[#1A4D2E]">{cardTitle}</h3>
+          <h3 className="font-bold text-deep-green">{cardTitle}</h3>
           {metrics.length > 1 && (
           <div className="relative">
             <span
@@ -161,7 +161,7 @@ export default function RequestsChart({
               aria-label="Kennzahl"
               value={metric}
               onChange={(e) => setMetric(e.target.value)}
-              className="min-h-[40px] cursor-pointer appearance-none rounded-full border border-[#1A4D2E]/15 bg-[#FFFFFF] pe-9 ps-8 text-[13px] font-semibold text-[#1A4D2E] shadow-[0_2px_10px_rgba(0,0,0,0.05)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A4D2E]/40"
+              className="min-h-[40px] cursor-pointer appearance-none rounded-full border border-deep-green/15 bg-white pe-9 ps-8 text-[13px] font-semibold text-deep-green shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
             >
               {metrics.map((s) => (
                 <option key={s.key} value={s.key}>
@@ -169,7 +169,7 @@ export default function RequestsChart({
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1A4D2E]/70" aria-hidden />
+            <ChevronDown className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-deep-green/70" aria-hidden />
           </div>
           )}
         </div>
@@ -183,28 +183,28 @@ export default function RequestsChart({
                   <stop offset="100%" stopColor={series.fill} stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid stroke="#1A4D2E" strokeOpacity={0.08} vertical={false} />
+              <CartesianGrid stroke="var(--color-deep-green)" strokeOpacity={0.08} vertical={false} />
               <XAxis
                 dataKey="ts"
                 tickFormatter={tickLabel}
-                tick={{ fill: '#4B5563', fontSize: 11 }}
+                tick={{ fill: 'var(--color-chart-axis)', fontSize: 11 }}
                 tickLine={false}
-                axisLine={{ stroke: '#1A4D2E', strokeOpacity: 0.15 }}
+                axisLine={{ stroke: 'var(--color-deep-green)', strokeOpacity: 0.15 }}
                 minTickGap={24}
               />
-              <YAxis allowDecimals={false} tick={{ fill: '#4B5563', fontSize: 11 }} tickLine={false} axisLine={false} width={40} />
+              <YAxis allowDecimals={false} tick={{ fill: 'var(--color-chart-axis)', fontSize: 11 }} tickLine={false} axisLine={false} width={40} />
               <Tooltip
-                cursor={{ stroke: '#1A4D2E', strokeOpacity: 0.25, strokeDasharray: '4 4' }}
+                cursor={{ stroke: 'var(--color-deep-green)', strokeOpacity: 0.25, strokeDasharray: '4 4' }}
                 content={({ active, payload }) => {
                   const p = active && payload?.length ? (payload[0].payload as Point) : null
                   if (!p) return null
                   return (
-                    <div className="rounded-xl bg-[#FFFFFF] px-3 py-2 text-[12px] shadow-[0_8px_24px_rgba(0,0,0,0.12)] ring-1 ring-[#1A4D2E]/10">
-                      <p className="font-bold text-[#1A4D2E]">
+                    <div className="rounded-xl bg-white px-3 py-2 text-[12px] shadow-[0_8px_24px_color-mix(in_srgb,var(--color-deep-green)_12%,transparent)] ring-1 ring-deep-green/10">
+                      <p className="font-bold text-deep-green">
                         {p[series.key]} {unitLabel} - {tooltipLabel(p.ts)}
                       </p>
                       {metrics.length > 1 && (
-                        <p className="mt-0.5 flex items-center gap-1.5 text-[#4B5563]">
+                        <p className="mt-0.5 flex items-center gap-1.5 text-deep-green/75">
                           <span className="h-2 w-2 rounded-full" style={{ backgroundColor: series.color }} aria-hidden />
                           {series.label}
                         </p>
@@ -222,7 +222,7 @@ export default function RequestsChart({
                 strokeWidth={2}
                 fill="url(#fill-metric)"
                 dot={false}
-                activeDot={{ r: 4, strokeWidth: 2, stroke: '#FFFFFF' }}
+                activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--color-white)' }}
                 isAnimationActive={false}
               />
             </AreaChart>

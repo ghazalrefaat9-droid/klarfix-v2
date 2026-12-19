@@ -114,7 +114,7 @@ export default function ChatBox({
 
   return (
     <div className="flex h-[60vh] max-h-[520px] min-h-[320px] flex-col">
-      <div ref={listRef} className="flex-1 space-y-2 overflow-y-auto rounded-xl bg-[#F5F5F0] p-3">
+      <div ref={listRef} className="flex-1 space-y-2 overflow-y-auto rounded-xl bg-mint p-3">
         {loading ? (
           <p className="pt-8 text-center text-sm text-primary/60">…</p>
         ) : messages.length === 0 ? (
@@ -126,7 +126,7 @@ export default function ChatBox({
               <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
                 <div
                   className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm shadow-sm ${
-                    mine ? 'rounded-ee-sm bg-primary text-card' : 'rounded-es-sm bg-[#FFFFFF] text-primary'
+                    mine ? 'rounded-ee-sm bg-primary text-card' : 'rounded-es-sm bg-white text-primary'
                   }`}
                 >
                   {!mine && <p className="mb-0.5 text-[11px] font-semibold opacity-70">{labels.otherName}</p>}
@@ -156,7 +156,7 @@ export default function ChatBox({
           maxLength={MAX_LENGTH}
           rows={2}
           dir="auto"
-          className="min-h-[44px] flex-1 resize-none rounded-xl border border-primary/15 bg-[#FFFFFF] px-3 py-2 text-sm text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+          className="min-h-[44px] flex-1 resize-none rounded-xl border border-primary/15 bg-white px-3 py-2 text-sm text-primary focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30"
         />
         <button
           type="submit"

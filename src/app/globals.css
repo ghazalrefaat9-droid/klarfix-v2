@@ -1,60 +1,105 @@
 @import "tailwindcss";
 @config "../../tailwind.config.js";
 
-/* Klarfix Eye Calm – 70% background, 20% card, 10% primary.
-   Utility colors come from tailwind.config.js; these vars are for plain CSS. */
-:root {
-  color-scheme: light;
-  --background: #DDEDE3;
-  --card: #FFFFFF;
-  --primary: #1B4332;
-  --primary-hover: #2D5A4C;
-  --text: #1B4332;
+/* KlarFix colour system – the ONLY place brand hex values are defined for the UI.
+   Target share of visible UI area: mint 32%, white 30%, peach 8%, deep green 17%,
+   teal 6%, CTA orange 3%, derived borders/shadows 4%.
+   Emails/SVG files cannot read CSS variables; they mirror these hexes (see src/lib/brand.ts). */
+@theme {
+  /* Default Tailwind palette is removed so only KlarFix colours exist */
+  --color-*: initial;
 }
 
-/* Default Tailwind palette is removed so only the Eye Calm colors exist */
-@theme {
-  --color-*: initial;
+@theme static {
+  /* Approved palette */
+  --color-mint: #EAF6F1;
+  --color-white: #FFFFFF;
+  --color-peach: #FFDDD2;
+  --color-deep-green: #123F35;
+  --color-teal: #006D77;
+  --color-cta: #B34A1F;
+
+  /* Derived shades – only for hover, borders, shadows and disabled states */
+  --color-cta-hover: color-mix(in srgb, var(--color-cta) 85%, var(--color-deep-green));
+  --color-teal-hover: color-mix(in srgb, var(--color-teal) 55%, var(--color-deep-green));
+  --color-line: color-mix(in srgb, var(--color-deep-green) 14%, transparent);
+
+  /* Role aliases used across the app */
+  --color-background: var(--color-mint);
+  --color-card: var(--color-white);
+  --color-primary: var(--color-deep-green);
+  --color-primary-hover: var(--color-teal);
+  --color-text: var(--color-deep-green);
+
+  /* Functional (non-brand) colours: meaning is always also given by text or an icon */
+  --color-danger: #B42318;
+  --color-danger-hover: #912018;
+  --color-danger-soft: #FEE2E2;
+  --color-danger-strong: #991B1B;
+  --color-success: #166534;
+  --color-success-soft: #DCFCE7;
+  --color-warning: #92400E;
+  --color-warning-soft: #FEF3C7;
+  --color-info: #1E40AF;
+  --color-info-soft: #DBEAFE;
+  --color-category: #5B21B6;
+  --color-category-soft: #EDE9FE;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --shadow-2xs: 0 1px rgb(27 67 50 / 0.04);
-  --shadow-xs: 0 1px 2px 0 rgb(27 67 50 / 0.05);
-  --shadow-sm: 0 1px 3px 0 rgb(27 67 50 / 0.06), 0 1px 2px -1px rgb(27 67 50 / 0.06);
-  --shadow-md: 0 4px 10px -2px rgb(27 67 50 / 0.08), 0 2px 4px -2px rgb(27 67 50 / 0.06);
-  --shadow-lg: 0 12px 24px -6px rgb(27 67 50 / 0.1), 0 4px 8px -4px rgb(27 67 50 / 0.06);
-  --shadow-xl: 0 20px 32px -8px rgb(27 67 50 / 0.12), 0 8px 12px -6px rgb(27 67 50 / 0.06);
-  --shadow-2xl: 0 28px 56px -12px rgb(27 67 50 / 0.18);
+  --shadow-2xs: 0 1px color-mix(in srgb, var(--color-deep-green) 4%, transparent);
+  --shadow-xs: 0 1px 2px 0 color-mix(in srgb, var(--color-deep-green) 5%, transparent);
+  --shadow-sm: 0 1px 3px 0 color-mix(in srgb, var(--color-deep-green) 6%, transparent), 0 1px 2px -1px color-mix(in srgb, var(--color-deep-green) 6%, transparent);
+  --shadow-md: 0 4px 10px -2px color-mix(in srgb, var(--color-deep-green) 8%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--color-deep-green) 6%, transparent);
+  --shadow-lg: 0 12px 24px -6px color-mix(in srgb, var(--color-deep-green) 10%, transparent), 0 4px 8px -4px color-mix(in srgb, var(--color-deep-green) 6%, transparent);
+  --shadow-xl: 0 20px 32px -8px color-mix(in srgb, var(--color-deep-green) 12%, transparent), 0 8px 12px -6px color-mix(in srgb, var(--color-deep-green) 6%, transparent);
+  --shadow-2xl: 0 28px 56px -12px color-mix(in srgb, var(--color-deep-green) 18%, transparent);
+}
+
+:root {
+  color-scheme: light;
 }
 
 html {
-  background: var(--background);
+  background: var(--color-background);
 }
 
 *,
 ::before,
 ::after {
-  --tw-ring-offset-color: var(--background);
+  --tw-ring-offset-color: var(--color-background);
 }
 
 body {
-  background: var(--background);
-  color: var(--text);
+  background: var(--color-background);
+  color: var(--color-text);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 ::selection {
-  background: var(--primary);
-  color: var(--card);
+  background: var(--color-deep-green);
+  color: var(--color-white);
 }
 
 input,
 select,
 textarea {
-  accent-color: var(--primary);
+  accent-color: var(--color-teal);
+}
+
+/* Visible focus everywhere: teal on light surfaces, peach on deep-green surfaces (.kf-dark).
+   In a layer so component utilities (e.g. focus rings on inputs) can still refine it. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+  .kf-dark :focus-visible {
+    outline-color: var(--color-peach);
+  }
 }
 
 /* Admin bell: shakes 3x when new notifications arrive (see AdminNotifications.tsx) */
@@ -82,4 +127,11 @@ textarea {
 .kf-scroll-cue.scrolled .kf-scroll-arrows { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .kf-scroll-arrows { animation: none; }
+}
+
+@theme static {
+  /* Dashboard: functional & chart colours (meaning is always also given by a text label) */
+  --color-chart-open: #E86A33; /* "Offene Anfragen" series (pre-existing chart hex) */
+  --color-chart-working: #2A9DCC; /* "In Bearbeitung" series (pre-existing chart hex) */
+  --color-chart-axis: color-mix(in srgb, var(--color-deep-green) 75%, transparent);
 }

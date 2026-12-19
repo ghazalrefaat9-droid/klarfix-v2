@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabaseServer'
 import { CAMPAIGN_TEXT, SITE_NAME, mailErrorMessage, sendMail } from '@/lib/mailer'
+import { BRAND_HEX } from '@/lib/brand'
 import { requireAdmin } from '@/lib/session'
 
 function escapeHtml(value: string) {
@@ -27,7 +28,7 @@ function approvalMessage(companyName: string, loginUrl: string) {
     <p>Guten Tag,</p>
     <p>herzlichen Glückwunsch! Ihr Partnerantrag für <strong>${escapeHtml(companyName)}</strong> wurde von ${SITE_NAME} angenommen.</p>
     <p>Ab sofort können Sie sich im Partnerbereich anmelden und passende Aufträge annehmen:</p>
-    <p><a href="${escapeHtml(loginUrl)}" style="display:inline-block;padding:12px 20px;background:#1B4332;color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:bold">Zum Partnerbereich</a></p>
+    <p><a href="${escapeHtml(loginUrl)}" style="display:inline-block;padding:12px 20px;background:${BRAND_HEX.cta};color:${BRAND_HEX.white};text-decoration:none;border-radius:8px;font-weight:bold">Zum Partnerbereich</a></p>
     <p>Mit freundlichen Grüßen<br>${escapeHtml(CAMPAIGN_TEXT)}</p>
   `
   return { subject: `${SITE_NAME}: Ihr Partnerantrag wurde angenommen`, text, html }

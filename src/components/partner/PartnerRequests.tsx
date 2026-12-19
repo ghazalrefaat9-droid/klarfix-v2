@@ -20,7 +20,7 @@ const MINE_FILTERS: Record<string, (s: string) => boolean> = {
 
 // Fixed single metric for the partner chart: only this partner's own done jobs.
 const PARTNER_METRICS: ChartMetric[] = [
-  { key: 'done', label: 'Erledigte Aufträge', color: '#1A4D2E', fill: '#A8D5A2', fillOpacity: 0.6, match: (s) => s === 'done' },
+  { key: 'done', label: 'Erledigte Aufträge', color: 'var(--color-deep-green)', fill: 'var(--color-teal)', fillOpacity: 0.3, match: (s) => s === 'done' },
 ]
 
 // Mirrors PartnerRequestView in src/lib/requests.ts. `customer` is only sent by the API after the customer accepted.
@@ -45,12 +45,12 @@ type PartnerRequest = {
 }
 
 const STATUS_STYLE: Record<string, string> = {
-  offer_pending: 'bg-[#F2E7E0] text-[#A65F33]',
-  offer_sent: 'bg-[#EDE9FE] text-[#5B21B6]',
-  offer_accepted: 'bg-[#DCFCE7] text-[#166534]',
-  assigned: 'bg-[#DCFCE7] text-[#166534]',
-  in_progress: 'bg-[#DBEAFE] text-[#1E40AF]',
-  done: 'bg-[#F5F5F0] text-[#4B5563]',
+  offer_pending: 'bg-warning-soft text-warning',
+  offer_sent: 'bg-category-soft text-category',
+  offer_accepted: 'bg-success-soft text-success',
+  assigned: 'bg-success-soft text-success',
+  in_progress: 'bg-info-soft text-info',
+  done: 'bg-mint text-deep-green/75',
 }
 
 export default function PartnerRequests({
@@ -370,7 +370,7 @@ export default function PartnerRequests({
                   {r.payout && (
                     <div className="mt-1 flex items-center justify-between text-sm">
                       <span className="text-primary/70">{t('Auszahlung netto', 'الدفعة الصافية', 'Net payout')}</span>
-                      <span className="font-semibold text-[#166534]">{payoutText(r.payout)}</span>
+                      <span className="font-semibold text-success">{payoutText(r.payout)}</span>
                     </div>
                   )}
                 </button>
@@ -398,7 +398,7 @@ export default function PartnerRequests({
                     <td className="px-4 py-3">{r.customer?.address ?? (place(r) || '–')}</td>
                     <td className="px-4 py-3">{r.service_type}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-end font-semibold">{r.offer ? formatPrice(r.offer.price) : '–'}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-end font-semibold text-[#166534]">{r.payout ? payoutText(r.payout) : '–'}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-end font-semibold text-success">{r.payout ? payoutText(r.payout) : '–'}</td>
                     <td className="px-4 py-3">
                       <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STATUS_STYLE.done}`}>{statusLabel('done')}</span>
                     </td>
@@ -513,7 +513,7 @@ export default function PartnerRequests({
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     placeholder="120"
-                    className="mt-1 min-h-[44px] w-full rounded-lg border border-primary/20 bg-[#FFFFFF] px-3 py-2"
+                    className="mt-1 min-h-[44px] w-full rounded-lg border border-primary/20 bg-white px-3 py-2"
                   />
                 </label>
                 <label className="block text-sm font-medium">
@@ -524,7 +524,7 @@ export default function PartnerRequests({
                     maxLength={500}
                     rows={3}
                     placeholder={t('z.B. 2 Stunden, inkl. Reinigungsmittel, 2 Personen', 'مثال: ساعتان، شامل مواد التنظيف، شخصان', 'e.g. 2 hours, incl. cleaning supplies, 2 people')}
-                    className="mt-1 w-full rounded-lg border border-primary/20 bg-[#FFFFFF] px-3 py-2"
+                    className="mt-1 w-full rounded-lg border border-primary/20 bg-white px-3 py-2"
                   />
                 </label>
                 <p className="flex items-start gap-1.5 text-xs text-primary/70">

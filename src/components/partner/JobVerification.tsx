@@ -140,7 +140,7 @@ export default function JobVerification({
 
       <ol className="grid grid-cols-4 gap-2 text-center text-[11px] font-semibold">
         {steps.map((s) => (
-          <li key={s.key} className={`rounded-lg px-1 py-2 ${s.done ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-primary/5 text-primary/60'}`}>
+          <li key={s.key} className={`rounded-lg px-1 py-2 ${s.done ? 'bg-success-soft text-success' : 'bg-primary/5 text-primary/60'}`}>
             <s.icon className="mx-auto mb-1 h-4 w-4" aria-hidden="true" />
             {s.label} {s.done ? '✓' : ''}
           </li>
@@ -228,7 +228,7 @@ export default function JobVerification({
               pattern="\d{4}"
               maxLength={4}
               placeholder="••••"
-              className="mt-1 min-h-[52px] w-full rounded-lg border border-primary/20 bg-[#FFFFFF] px-3 text-center font-mono text-3xl tracking-[0.5em]"
+              className="mt-1 min-h-[52px] w-full rounded-lg border border-primary/20 bg-white px-3 text-center font-mono text-3xl tracking-[0.5em]"
             />
           </label>
           <p className="text-xs text-primary/70">
@@ -294,7 +294,7 @@ export default function JobVerification({
         ))}
 
       {phase === 'completed' && (
-        <div className="rounded-xl bg-[#DCFCE7] p-4 text-sm text-[#166534]">
+        <div className="rounded-xl bg-success-soft p-4 text-sm text-success">
           <p className="flex items-center gap-2 font-semibold">
             <CheckCircle2 className="h-5 w-5" /> {t('Abgeschlossen', 'مكتمل', 'Completed')}
           </p>
@@ -312,7 +312,7 @@ export default function JobVerification({
 export function PayoutBox({ payout, euro }: { payout: Payout; euro: (v: number | null) => string }) {
   const { t } = useLang()
   return (
-    <dl className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-[#FFFFFF]/70 p-3 text-center">
+    <dl className="mt-3 grid grid-cols-3 gap-2 rounded-lg bg-white/70 p-3 text-center">
       <div>
         <dt className="text-[11px]">{t('Brutto', 'الإجمالي', 'Gross')}</dt>
         <dd className="font-semibold">{euro(payout.gross_amount)}</dd>

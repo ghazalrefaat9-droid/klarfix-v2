@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { useLang } from '@/components/LanguageProvider'
 import { reinigungsartIcon } from '@/lib/reinigungsarten'
+import { BRAND } from '@/lib/brand'
 import {
   APPLICATION_LANGUAGES,
   CLEANING_PRICE_MAX,
@@ -16,9 +17,8 @@ import {
   type CleaningTypeId,
 } from '@/lib/applications'
 
-const BLUE = '#1B4332'
 const inputClass =
-  'w-full rounded-xl border border-primary/20 bg-card px-4 py-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/30'
+  'w-full rounded-xl border border-primary/20 bg-card px-4 py-3 text-base outline-none focus:border-teal focus:ring-2 focus:ring-teal'
 
 type SubmitError = '' | 'invalid' | 'requirements' | 'save' | 'network'
 
@@ -378,7 +378,7 @@ export default function PartnerBewerbenPage() {
   ]
 
   const primaryBtn =
-    'rounded-2xl bg-primary px-6 py-3 text-base font-semibold text-card shadow-md transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-primary/30 disabled:shadow-none'
+    'rounded-2xl bg-cta px-6 py-3 text-base font-semibold text-white shadow-md transition hover:bg-cta-hover disabled:cursor-not-allowed disabled:bg-primary/30 disabled:shadow-none'
   const secondaryBtn =
     'rounded-2xl border border-primary/20 bg-card px-6 py-3 text-base font-semibold text-primary shadow-sm transition hover:bg-primary/5'
 
@@ -590,7 +590,7 @@ export default function PartnerBewerbenPage() {
                   )}
                 </div>
               </div>
-              <p className="text-xs text-primary/55">
+              <p className="text-xs text-primary/75">
                 {t('Adressvorschläge ab 2 Zeichen · Daten ©', 'تظهر اقتراحات العناوين بعد حرفين · البيانات ©', 'Address suggestions after 2 characters · Data ©')}{' '}
                 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
                   {t('OpenStreetMap-Mitwirkende', 'المساهمون في OpenStreetMap', 'OpenStreetMap contributors')}
@@ -599,7 +599,7 @@ export default function PartnerBewerbenPage() {
             </div>
 
             <div>
-              <button type="button" onClick={() => setShowMap((v) => !v)} className="text-sm text-primary hover:underline">
+              <button type="button" onClick={() => setShowMap((v) => !v)} className="text-sm text-teal hover:text-teal-hover hover:underline">
                 📍{' '}
                 {showMap
                   ? t('Karte ausblenden', 'إخفاء الخريطة', 'Hide map')
@@ -663,10 +663,10 @@ export default function PartnerBewerbenPage() {
                   className="h-[14px] w-full cursor-pointer appearance-none rounded-full bg-background [&::-moz-range-thumb]:h-9 [&::-moz-range-thumb]:w-9 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-card [&::-moz-range-thumb]:bg-primary [&::-webkit-slider-thumb]:h-9 [&::-webkit-slider-thumb]:w-9 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-card [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-lg"
                   style={{
                     // Range inputs run right-to-left in RTL, so the filled part must start on the right.
-                    background: `linear-gradient(to ${lang === 'ar' ? 'left' : 'right'}, #1B4332 ${((employeeCount - 1) / 49) * 100}%, #DDEDE3 ${((employeeCount - 1) / 49) * 100}%)`,
+                    background: `linear-gradient(to ${lang === 'ar' ? 'left' : 'right'}, ${BRAND.deepGreen} ${((employeeCount - 1) / 49) * 100}%, ${BRAND.mint} ${((employeeCount - 1) / 49) * 100}%)`,
                   }}
                 />
-                <div className="mt-2 flex justify-between text-[13px] font-medium text-primary/55">
+                <div className="mt-2 flex justify-between text-[13px] font-medium text-primary/75">
                   <span>1</span>
                   <span>50</span>
                 </div>
@@ -694,7 +694,7 @@ export default function PartnerBewerbenPage() {
                 </button>
               </div>
 
-              <p className="pt-1 text-center text-[14px] text-primary/55">
+              <p className="pt-1 text-center text-[14px] text-primary/75">
                 {t('Ziehen zum Einstellen', 'اسحب للتعديل', 'Drag to adjust')}
               </p>
             </div>
@@ -733,7 +733,7 @@ export default function PartnerBewerbenPage() {
                       />
                       <span
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-                          isSelected ? 'bg-primary/10 text-primary' : 'bg-primary/5 text-primary/55'
+                          isSelected ? 'bg-primary/10 text-primary' : 'bg-primary/5 text-primary/75'
                         }`}
                       >
                         <TypeIcon className="h-5 w-5" aria-hidden="true" />
@@ -881,7 +881,7 @@ export default function PartnerBewerbenPage() {
                 <label key={c.key} className="flex cursor-pointer items-center gap-4 rounded-2xl border border-primary/10 p-4 hover:border-primary">
                   <input type="checkbox" checked={c.checked} onChange={(e) => c.set(e.target.checked)} className="peer sr-only" />
                   <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-primary/20 text-transparent peer-checked:border-primary peer-checked:bg-primary peer-checked:text-card peer-focus-visible:ring-2 peer-focus-visible:ring-primary/50"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-primary/20 text-transparent peer-checked:border-primary peer-checked:bg-primary peer-checked:text-card peer-focus-visible:ring-2 peer-focus-visible:ring-teal"
                     aria-hidden
                   >
                     <Check className="h-6 w-6" strokeWidth={3} />
@@ -922,7 +922,7 @@ export default function PartnerBewerbenPage() {
                 type="button"
                 onClick={submit}
                 disabled={submitting || !requirementsMet}
-                style={{ backgroundColor: submitting || !requirementsMet ? undefined : BLUE }}
+                style={{ backgroundColor: submitting || !requirementsMet ? undefined : BRAND.cta }}
                 className="w-full rounded-2xl px-6 py-4 text-lg font-bold text-card shadow-md transition hover:opacity-90 disabled:cursor-not-allowed disabled:bg-primary/30"
               >
                 {submitting

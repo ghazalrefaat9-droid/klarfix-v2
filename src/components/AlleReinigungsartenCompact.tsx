@@ -10,23 +10,13 @@ import { BRAND } from '@/lib/brand'
 // The first 6 services are shown directly, the rest after "Alle 14 Leistungen anzeigen".
 const INITIAL_COUNT = 6
 
-// KlarFix brand palette only: mint, green, dark green, orange as accent.
-const GREEN = BRAND.green
-const ORANGE = BRAND.orange
-const DARK = BRAND.darkGreen
-
-// Highlighted cards; all others are white with soft icon circles from the same palette.
-const FEATURED: Partial<Record<Reinigungsart['id'], { bg: string; popular?: boolean }>> = {
-  wohnung: { bg: GREEN, popular: true },
-  haus: { bg: ORANGE },
+// Highlighted cards: one deep-green "popular" card and one peach card; all others are white with teal icons on mint.
+const FEATURED: Partial<Record<Reinigungsart['id'], { bg: string; text: string; iconCircle: string; icon: string; popular?: boolean }>> = {
+  wohnung: { bg: BRAND.deepGreen, text: 'text-white', iconCircle: 'bg-white/15', icon: BRAND.mint, popular: true },
+  haus: { bg: BRAND.peach, text: 'text-deep-green', iconCircle: 'bg-white', icon: BRAND.teal },
 }
 
-// Rotating soft tints: light green, light orange, mint.
-const SOFT_TINTS = [
-  { circle: BRAND.greenTint, icon: GREEN },
-  { circle: BRAND.orangeTint, icon: ORANGE },
-  { circle: BRAND.mint, icon: DARK },
-]
+const SOFT_TINTS = [{ circle: BRAND.mint, icon: BRAND.teal }]
 const TINT_BY_ID = new Map(
   REINIGUNGSARTEN.filter((r) => !FEATURED[r.id]).map((r, i) => [r.id, SOFT_TINTS[i % SOFT_TINTS.length]] as const),
 )
@@ -46,11 +36,11 @@ export default function AlleReinigungsartenCompact() {
   const hiddenCount = REINIGUNGSARTEN.length - INITIAL_COUNT
 
   return (
-    <section id="leistungen" className="relative isolate scroll-mt-28 bg-[#E8F0E6] px-3 pb-[50px] pt-[98px] md:px-8 md:py-[66px]">
-      <h2 className="mb-2 text-center text-3xl font-bold text-[#1A3C34] md:text-4xl">
+    <section id="leistungen" className="relative isolate scroll-mt-28 bg-mint px-3 pb-[50px] pt-[98px] md:px-8 md:py-[66px]">
+      <h2 className="mb-2 text-center text-3xl font-bold text-deep-green md:text-4xl">
         {t('Unsere Leistungen', 'خدماتنا', 'Our services')}
       </h2>
-      <p className="mb-6 text-center text-sm font-medium text-[#4F6B62]">
+      <p className="mb-6 text-center text-sm font-medium text-deep-green">
         {t('Alle Preise auf Anfrage', 'جميع الأسعار عند الطلب', 'All prices on request')}
       </p>
       <ul id="leistungen-liste" className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-3">
@@ -64,20 +54,20 @@ export default function AlleReinigungsartenCompact() {
                 type="button"
                 onClick={() => selectService(r)}
                 style={featured ? { backgroundColor: featured.bg } : undefined}
-                className={`relative flex h-[110px] w-full flex-col items-center justify-center gap-2 rounded-2xl px-2 py-3 text-center shadow-[0_2px_8px_rgba(26,60,46,0.06)] transition-all hover:scale-[1.02] hover:shadow-md md:h-[125px] ${
-                  featured ? 'text-[#FFFFFF]' : 'border border-[#D6E4D9] bg-[#FFFFFF] text-[#1A3C34] hover:bg-[#F2E7E0]'
+                className={`relative flex h-[110px] w-full flex-col items-center justify-center gap-2 rounded-2xl px-2 py-3 text-center shadow-[0_2px_8px_color-mix(in_srgb,var(--color-deep-green)_6%,transparent)] transition-all hover:scale-[1.02] hover:shadow-md md:h-[125px] ${
+                  featured ? featured.text : 'border border-line bg-white text-deep-green hover:bg-mint'
                 }`}
               >
                 {featured?.popular && (
-                  <span className="absolute end-2 top-2 rounded-full bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ color: GREEN }}>
+                  <span className="absolute end-2 top-2 rounded-full bg-peach px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-deep-green">
                     {t('Beliebt', 'الأكثر طلباً', 'Popular')}
                   </span>
                 )}
                 <span
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full md:h-11 md:w-11 ${featured ? 'bg-[#FFFFFF]/20' : ''}`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full md:h-11 md:w-11 ${featured ? featured.iconCircle : ''}`}
                   style={tint ? { backgroundColor: tint.circle } : undefined}
                 >
-                  <Icon size={20} style={{ color: tint ? tint.icon : '#FFFFFF' }} aria-hidden="true" />
+                  <Icon size={20} style={{ color: tint ? tint.icon : featured?.icon }} aria-hidden="true" />
                 </span>
                 <span className="line-clamp-2 text-[13px] font-semibold leading-tight md:text-[14px]">{reinigungsartName(r, lang)}</span>
               </button>
@@ -92,7 +82,7 @@ export default function AlleReinigungsartenCompact() {
             onClick={() => setShowAll((v) => !v)}
             aria-expanded={showAll}
             aria-controls="leistungen-liste"
-            className="inline-flex items-center gap-2 rounded-full border border-[#1A3C34]/20 bg-[#FFFFFF] px-6 py-2.5 text-sm font-semibold text-[#1A3C34] shadow-sm transition hover:border-[#1A3C34]/40 hover:shadow-md"
+            className="inline-flex items-center gap-2 rounded-full border border-deep-green/20 bg-white px-6 py-2.5 text-sm font-semibold text-deep-green shadow-sm transition hover:border-deep-green/40 hover:shadow-md"
           >
             {showAll
               ? t('Weniger anzeigen', 'عرض أقل', 'Show less')

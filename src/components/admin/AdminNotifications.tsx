@@ -28,13 +28,13 @@ export type AdminNotification = {
 type Data = { items: AdminNotification[]; total: number; chat: number; chatPartners: { id: string; count: number }[] }
 
 const POLL_MS = 12000
-const GRAY = '#4B5563'
+const MUTED = 'color-mix(in srgb, var(--color-deep-green) 75%, transparent)'
 
 const TYPE_STYLE: Record<AdminNotification['type'], { icon: LucideIcon; color: string; bg: string }> = {
-  chat: { icon: MessageCircle, color: BRAND.green, bg: BRAND.greenTint },
-  partner: { icon: UserPlus, color: BRAND.orange, bg: BRAND.orangeTint },
-  request: { icon: Sparkles, color: BRAND.darkGreen, bg: BRAND.mint },
-  other: { icon: Bell, color: GRAY, bg: '#F5F5F0' },
+  chat: { icon: MessageCircle, color: BRAND.teal, bg: BRAND.mint },
+  partner: { icon: UserPlus, color: BRAND.deepGreen, bg: BRAND.peach },
+  request: { icon: Sparkles, color: BRAND.deepGreen, bg: BRAND.mint },
+  other: { icon: Bell, color: MUTED, bg: BRAND.mint },
 }
 
 function useNotifications(limit: number) {
@@ -120,15 +120,15 @@ export function NotificationRow({ n, onOpen }: { n: AdminNotification; onOpen: (
     <button
       type="button"
       onClick={() => onOpen(n)}
-      className={`flex w-full items-start gap-3 px-4 py-3 text-start transition hover:bg-[#F5F5F0] ${n.unread ? 'bg-[#FFFFFF]' : 'bg-[#FFFFFF] opacity-70'}`}
+      className={`flex w-full items-start gap-3 px-4 py-3 text-start transition hover:bg-mint ${n.unread ? 'bg-white' : 'bg-white opacity-70'}`}
     >
       <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: style.bg, color: style.color }}>
         <Icon className="h-4 w-4" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className={`block text-[13px] leading-snug text-[#1A4D2E] ${n.unread ? 'font-semibold' : 'font-medium'}`}>{title(n)}</span>
-        {n.preview && <span className="mt-0.5 block truncate text-[12px] text-[#4B5563]">„{n.preview}“</span>}
-        <span className="mt-0.5 block text-[11px] text-[#4B5563]">{time(n.createdAt)}</span>
+        <span className={`block text-[13px] leading-snug text-deep-green ${n.unread ? 'font-semibold' : 'font-medium'}`}>{title(n)}</span>
+        {n.preview && <span className="mt-0.5 block truncate text-[12px] text-deep-green/75">„{n.preview}“</span>}
+        <span className="mt-0.5 block text-[11px] text-deep-green/75">{time(n.createdAt)}</span>
       </span>
       {n.unread && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-danger" aria-hidden="true" />}
     </button>
@@ -206,7 +206,7 @@ export default function AdminNotifications() {
   return (
     <div ref={wrapRef} className="relative flex items-center gap-2 sm:gap-3">
       <button type="button" onClick={openChats} aria-label={chatLabel} title={chatLabel} className={circle}>
-        <TopIcon icon={MessageCircle} style={{ color: chat > 0 ? BRAND.orange : BRAND.darkGreen }} />
+        <TopIcon icon={MessageCircle} style={{ color: chat > 0 ? BRAND.teal : BRAND.deepGreen }} />
         <CountBadge count={chat} className="motion-safe:animate-pulse" />
       </button>
 
@@ -226,7 +226,7 @@ export default function AdminNotifications() {
           key={shakeKey}
           icon={BellIcon}
           className={total > 0 && shakeKey > 0 ? 'klarfix-bell-shake' : undefined}
-          style={{ color: total > 0 ? BRAND.orange : BRAND.darkGreen }}
+          style={{ color: total > 0 ? BRAND.teal : BRAND.deepGreen }}
         />
         <CountBadge count={total} className="motion-safe:animate-pulse" />
       </button>
@@ -235,21 +235,21 @@ export default function AdminNotifications() {
         <div
           role="dialog"
           aria-label={t('Benachrichtigungen', 'الإشعارات', 'Notifications')}
-          className="absolute end-0 top-full z-[60] mt-2 w-[min(23rem,calc(100vw-2rem))] overflow-hidden rounded-2xl bg-[#FFFFFF] shadow-[0_12px_32px_rgba(0,0,0,0.18)] ring-1 ring-[#1A4D2E]/10"
+          className="absolute end-0 top-full z-[60] mt-2 w-[min(23rem,calc(100vw-2rem))] overflow-hidden rounded-2xl bg-white shadow-[0_12px_32px_color-mix(in_srgb,var(--color-deep-green)_18%,transparent)] ring-1 ring-deep-green/10"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-[#1A4D2E]/10 px-4 py-3">
-            <p className="font-bold text-[#1A4D2E]">{t('Benachrichtigungen', 'الإشعارات', 'Notifications')}</p>
+          <div className="flex items-center justify-between gap-2 border-b border-deep-green/10 px-4 py-3">
+            <p className="font-bold text-deep-green">{t('Benachrichtigungen', 'الإشعارات', 'Notifications')}</p>
             {total > 0 && (
-              <span className="rounded-full bg-danger px-2 py-0.5 text-[11px] font-bold text-[#FFFFFF]">
+              <span className="rounded-full bg-danger px-2 py-0.5 text-[11px] font-bold text-white">
                 {t(`${total} neu`, `${total} جديد`, `${total} new`)}
               </span>
             )}
           </div>
-          <div className="max-h-[min(60vh,26rem)] divide-y divide-[#1A4D2E]/5 overflow-y-auto">
+          <div className="max-h-[min(60vh,26rem)] divide-y divide-deep-green/5 overflow-y-auto">
             {!data ? (
-              <p className="px-4 py-8 text-center text-sm text-[#4B5563]">{t('Lade…', 'جارٍ التحميل…', 'Loading…')}</p>
+              <p className="px-4 py-8 text-center text-sm text-deep-green/75">{t('Lade…', 'جارٍ التحميل…', 'Loading…')}</p>
             ) : data.items.length === 0 ? (
-              <div className="px-4 py-8 text-center text-sm text-[#4B5563]">
+              <div className="px-4 py-8 text-center text-sm text-deep-green/75">
                 <Inbox className="mx-auto mb-2 h-7 w-7 opacity-40" aria-hidden="true" />
                 {t('Keine Benachrichtigungen', 'لا توجد إشعارات', 'No notifications')}
               </div>
@@ -266,12 +266,12 @@ export default function AdminNotifications() {
               ))
             )}
           </div>
-          <div className="grid grid-cols-2 gap-2 border-t border-[#1A4D2E]/10 p-3">
+          <div className="grid grid-cols-2 gap-2 border-t border-deep-green/10 p-3">
             <button
               type="button"
               onClick={() => markAllAdminNotificationsRead()}
               disabled={total === 0}
-              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5F5F0] px-2 text-[12px] font-semibold text-[#1A4D2E] hover:bg-[#ECECE4] disabled:opacity-50"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-mint px-2 text-[12px] font-semibold text-deep-green hover:bg-deep-green/10 disabled:opacity-50"
             >
               <CheckCheck className="h-4 w-4" aria-hidden="true" />
               {t('Alle als gelesen markieren', 'تعليم الكل كمقروء', 'Mark all as read')}
@@ -279,7 +279,7 @@ export default function AdminNotifications() {
             <Link
               href="/admin/notifications"
               onClick={() => setOpen(false)}
-              className="flex min-h-[44px] items-center justify-center rounded-xl bg-[#1A4D2E] px-2 text-center text-[12px] font-semibold text-[#FFFFFF] hover:bg-[#2D5A4C]"
+              className="flex min-h-[44px] items-center justify-center rounded-xl bg-deep-green px-2 text-center text-[12px] font-semibold text-white hover:bg-teal"
             >
               {t('Alle Benachrichtigungen ansehen', 'عرض كل الإشعارات', 'View all notifications')}
             </Link>

@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import PasswordInput from '@/components/PasswordInput'
 
 const inputClass =
-  'w-full rounded-lg border border-primary/20 px-3 py-2 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30'
+  'w-full rounded-lg border border-primary/20 px-3 py-2 focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal'
 
 export default function AdminLoginPage() {
   const router = useRouter()
@@ -65,11 +65,11 @@ export default function AdminLoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-primary py-3 font-semibold text-card hover:bg-primary-hover disabled:opacity-50"
+          className="w-full rounded-lg bg-cta py-3 font-semibold text-white hover:bg-cta-hover disabled:opacity-50"
         >
           {loading ? 'Prüfe…' : 'Einloggen'}
         </button>
-        <Link href="/admin/passwort-vergessen" className="block text-center text-sm text-primary hover:underline">
+        <Link href="/admin/passwort-vergessen" className="block text-center text-sm text-teal hover:text-teal-hover hover:underline">
           Passwort vergessen?
         </Link>
       </form>

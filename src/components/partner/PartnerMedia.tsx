@@ -15,9 +15,9 @@ import {
 } from '@/lib/mediaRules'
 
 const STATUS_STYLE = {
-  pending: { label: 'Ausstehend / Wartet auf Freigabe', className: 'bg-[#FEF3C7] text-[#92400E]' },
-  approved: { label: 'Freigegeben', className: 'bg-[#DCFCE7] text-[#166534]' },
-  rejected: { label: 'Abgelehnt', className: 'bg-[#FEE2E2] text-[#991B1B]' },
+  pending: { label: 'Ausstehend / Wartet auf Freigabe', className: 'bg-warning-soft text-warning' },
+  approved: { label: 'Freigegeben', className: 'bg-success-soft text-success' },
+  rejected: { label: 'Abgelehnt', className: 'bg-danger-soft text-danger-strong' },
 } as const
 
 function videoDuration(file: File): Promise<number> {
@@ -184,7 +184,7 @@ export default function PartnerMedia() {
                   {item.kind === 'video' ? 'Video' : 'Foto'} · {new Date(item.created_at).toLocaleDateString('de-DE')}
                 </p>
                 {item.status === 'rejected' && item.rejection_reason && (
-                  <p className="mt-2 break-words rounded-lg bg-[#FEE2E2] px-3 py-2 text-sm text-[#991B1B]">Grund: {item.rejection_reason}</p>
+                  <p className="mt-2 break-words rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger-strong">Grund: {item.rejection_reason}</p>
                 )}
               </article>
             )

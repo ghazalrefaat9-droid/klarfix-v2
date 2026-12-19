@@ -62,7 +62,7 @@ export default function PinInput({
           onKeyDown={(e) => onKeyDown(i, e)}
           onPaste={onPaste}
           onFocus={(e) => e.target.select()}
-          className="h-16 w-14 rounded-2xl border-2 border-[#F0E4DA] bg-[#FFFFFF] text-center text-3xl font-bold text-[#1B4332] outline-none transition focus:border-[#E86A33] focus:shadow-[0_0_0_4px_rgba(232,106,51,0.15)] disabled:opacity-40 sm:h-20 sm:w-16"
+          className="h-16 w-14 rounded-2xl border-2 border-deep-green/20 bg-white text-center text-3xl font-bold text-deep-green outline-none transition focus:border-teal focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--color-teal)_20%,transparent)] disabled:opacity-40 sm:h-20 sm:w-16"
         />
       ))}
     </div>

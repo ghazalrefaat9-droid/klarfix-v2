@@ -45,26 +45,26 @@ export default function CustomerJobStatus({ job, locale, onRefresh }: { job: Job
         </p>
       ) : (
         <>
-          <p className="flex items-center gap-2 rounded-lg bg-[#DCFCE7] px-3 py-2 font-semibold text-[#166534]">
+          <p className="flex items-center gap-2 rounded-lg bg-mint px-3 py-2 font-semibold text-teal">
             <MapPin className="h-4 w-4" /> {t('Der Partner ist da', 'الشريك وصل', 'The partner is here')} · {time(job?.arrived_at ?? null)}
           </p>
           <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary/60">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary/75">
               <Timer className="me-1 inline h-3.5 w-3.5" />
               {phase === 'running' ? t('Reinigung läuft', 'التنظيف جارٍ', 'Cleaning in progress') : t('Dauer', 'المدة', 'Duration')}
             </p>
             <p className="font-mono text-3xl font-bold tabular-nums">{formatDuration(elapsed)}</p>
           </div>
           <ul className="space-y-1.5">
-            <li className={job?.finished_at ? 'text-[#166534]' : 'text-primary/50'}>
+            <li className={job?.finished_at ? 'text-teal' : 'text-primary/50'}>
               <CheckCircle2 className="me-1.5 inline h-4 w-4" />
               {t('Reinigung fertig', 'انتهى التنظيف', 'Cleaning finished')} {job?.finished_at ? `· ${time(job.finished_at)}` : ''}
             </li>
-            <li className={job?.code_verified_at ? 'text-[#166534]' : 'text-primary/50'}>
+            <li className={job?.code_verified_at ? 'text-teal' : 'text-primary/50'}>
               <KeyRound className="me-1.5 inline h-4 w-4" />
               {t('Ihr Code bestätigt', 'تم تأكيد رمزك', 'Your code confirmed')}
             </li>
-            <li className={job?.signed_at ? 'text-[#166534]' : 'text-primary/50'}>
+            <li className={job?.signed_at ? 'text-teal' : 'text-primary/50'}>
               <PenLine className="me-1.5 inline h-4 w-4" />
               {t('Unterschrieben (Bad ✓ Küche ✓ Boden ✓)', 'تم التوقيع (الحمام ✓ المطبخ ✓ الأرضية ✓)', 'Signed (Bathroom ✓ Kitchen ✓ Floor ✓)')}
             </li>
@@ -79,7 +79,7 @@ export default function CustomerJobStatus({ job, locale, onRefresh }: { job: Job
             </p>
           )}
           {phase === 'completed' && (
-            <p className="flex items-center gap-2 font-semibold text-[#166534]">
+            <p className="flex items-center gap-2 font-semibold text-teal">
               <CheckCircle2 className="h-5 w-5" /> {t('Abgeschlossen', 'مكتمل', 'Completed')}
             </p>
           )}

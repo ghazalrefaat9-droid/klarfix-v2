@@ -25,11 +25,11 @@ export default function RegionTabs({
         aria-selected={selected}
         onClick={() => onChange(key)}
         className={`flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition ${
-          selected ? 'bg-[#1A4D2E] text-[#FFFFFF]' : 'bg-[#FFFFFF] text-[#1A4D2E] shadow-[0_2px_10px_rgba(0,0,0,0.05)] hover:bg-[#F5F5F0]'
+          selected ? 'bg-deep-green text-white' : 'bg-white text-deep-green shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)] hover:bg-mint'
         }`}
       >
         {label}
-        <span className={`rounded-full px-1.5 text-[11px] ${selected ? 'bg-[#FFFFFF]/20' : 'bg-[#F5F5F0]'}`}>{count}</span>
+        <span className={`rounded-full px-1.5 text-[11px] ${selected ? 'bg-white/20' : 'bg-mint'}`}>{count}</span>
       </button>
     )
   }
@@ -41,7 +41,7 @@ export default function RegionTabs({
         {groups.map((g) => tab(g.key, g.label, g.count))}
       </div>
       {current && current.postcodes.length > 0 && (
-        <p className="mt-2 text-xs text-[#4B5563]">PLZ: {current.postcodes.join(', ')}</p>
+        <p className="mt-2 text-xs text-deep-green/75">PLZ: {current.postcodes.join(', ')}</p>
       )}
     </div>
   )

@@ -127,7 +127,7 @@ export default function PartnerDashboardPage() {
               <MessageCircle className="h-4 w-4 shrink-0" />
               {t('Nachrichten', 'الرسائل', 'Messages')}
               {unread > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1.5 text-[11px] font-bold text-[#FFFFFF]">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1.5 text-[11px] font-bold text-white">
                   {unread > 99 ? '99+' : unread}
                 </span>
               )}

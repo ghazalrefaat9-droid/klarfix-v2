@@ -190,14 +190,14 @@ export default function PhotoUpload({ photos, setPhotos }: Props) {
               'Add photos - optional, as many as you like',
             )}
           </p>
-          <p className="mt-1 text-xs text-primary/60">
+          <p className="mt-1 text-xs text-primary/75">
             {t(
               'Du entscheidest, wie viele Fotos du hochladen willst. 1 Foto reicht, mehr Fotos helfen für einen genaueren Festpreis.',
               'أنت تقرر عدد الصور التي تريد رفعها. صورة واحدة تكفي، والمزيد من الصور يساعد على سعر ثابت أدق.',
               'You decide how many photos to upload. 1 photo is enough, more photos help with a more accurate fixed price.',
             )}
           </p>
-          <p className="mt-1 text-xs text-primary/50">
+          <p className="mt-1 text-xs text-primary/75">
             {t(
               'Privat, nicht veröffentlicht, nach 30 Tagen automatisch gelöscht.',
               'خاصة، لا تُنشر، وتُحذف تلقائياً بعد 30 يوماً.',
@@ -251,7 +251,7 @@ export default function PhotoUpload({ photos, setPhotos }: Props) {
       {limitReached ? (
         <p className="mt-4 text-center text-sm font-medium text-primary/70">{limitText}</p>
       ) : (
-        <label className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-primary/20 bg-card px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5 focus-within:ring-2 focus-within:ring-primary/20">
+        <label className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-primary/20 bg-card px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5 focus-within:ring-2 focus-within:ring-teal">
           <Plus className="h-4 w-4" aria-hidden="true" />
           {photos.length === 0
             ? t('Fotos hinzufügen', 'إضافة صور', 'Add photos')

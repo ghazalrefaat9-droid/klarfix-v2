@@ -11,7 +11,7 @@ type Msg = { kind: 'ok' | 'error'; text: string } | null
 function PinField({ id, label, value, onChange, autoComplete }: { id: string; label: string; value: string; onChange: (v: string) => void; autoComplete: string }) {
   return (
     <label htmlFor={id} className="block">
-      <span className="mb-1 block text-sm font-semibold text-[#1B4332]">{label}</span>
+      <span className="mb-1 block text-sm font-semibold text-deep-green">{label}</span>
       <input
         id={id}
         type="password"
@@ -77,21 +77,21 @@ export default function AdminSettingsPage() {
     }
   }
 
-  if (!isAdmin) return <div className={`${pageClass} p-8 text-center text-[#4B5563]`}>Lade…</div>
+  if (!isAdmin) return <div className={`${pageClass} p-8 text-center text-deep-green/75`}>Lade…</div>
 
   return (
     <div className={pageClass}>
       <main className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
         <header className="mb-6 flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold text-[#1B4332] sm:text-3xl">⚙️ Einstellungen</h1>
+          <h1 className="text-2xl font-bold text-deep-green sm:text-3xl">⚙️ Einstellungen</h1>
           <BackToAdmin label="← Zurück zum Dashboard" />
         </header>
 
         <form onSubmit={submit} noValidate className={`${cardClass} p-6 sm:p-8`}>
-          <h2 className="text-lg font-extrabold text-[#1B4332]" dir="auto">
+          <h2 className="text-lg font-extrabold text-deep-green" dir="auto">
             🔐 تغيير PIN للتصدير
           </h2>
-          <p className="mt-1 text-sm text-[#4B5563]">PIN für das Export Center ändern (genau 4 Ziffern).</p>
+          <p className="mt-1 text-sm text-deep-green/75">PIN für das Export Center ändern (genau 4 Ziffern).</p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <PinField id="old-pin" label="Old PIN" value={oldPin} onChange={setOldPin} autoComplete="current-password" />
@@ -104,7 +104,7 @@ export default function AdminSettingsPage() {
               role="status"
               dir="auto"
               className={`mt-5 rounded-xl px-3 py-2 text-sm font-semibold ${
-                msg.kind === 'ok' ? 'bg-[#14A090]/10 text-[#14A090]' : 'bg-[#E85D5D]/10 text-[#E85D5D]'
+                msg.kind === 'ok' ? 'bg-success-soft text-success' : 'bg-danger/10 text-danger'
               }`}
             >
               {msg.text}

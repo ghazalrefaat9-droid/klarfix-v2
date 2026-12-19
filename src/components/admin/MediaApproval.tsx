@@ -47,25 +47,25 @@ export default function MediaApproval({ onChanged }: { onChanged: () => void }) 
     if (window.confirm('Dieses Medium endgültig löschen?')) void run(id, () => callApi('admin', `/api/admin/media?id=${id}`, 'DELETE'))
   }
 
-  if (loading) return <p className="text-center text-[#4B5563]">Lade…</p>
+  if (loading) return <p className="text-center text-deep-green/75">Lade…</p>
 
   return (
     <div className="space-y-4">
       {error && (
-        <p role="alert" className="rounded-xl bg-[#FEE2E2] px-3 py-2 text-sm text-[#991B1B]">
+        <p role="alert" className="rounded-xl bg-danger-soft px-3 py-2 text-sm text-danger-strong">
           {error}
         </p>
       )}
       {items.length === 0 ? (
-        <p className="rounded-[20px] bg-[#FFFFFF] px-6 py-12 text-center font-semibold text-[#1A4D2E] shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
+        <p className="rounded-[20px] bg-white px-6 py-12 text-center font-semibold text-deep-green shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)]">
           Keine Medien warten auf Freigabe.
         </p>
       ) : (
         items.map((item) => (
-          <article key={item.id} className="min-w-0 rounded-[20px] bg-[#FFFFFF] p-4 shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
+          <article key={item.id} className="min-w-0 rounded-[20px] bg-white p-4 shadow-[0_2px_10px_color-mix(in_srgb,var(--color-deep-green)_5%,transparent)]">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <p className="min-w-0 break-words font-bold text-[#1B4332]">{item.partner_name}</p>
-              <p className="text-xs text-[#4B5563]">
+              <p className="min-w-0 break-words font-bold text-deep-green">{item.partner_name}</p>
+              <p className="text-xs text-deep-green/75">
                 {item.kind === 'video' ? 'Video' : 'Foto'} · {new Date(item.created_at).toLocaleString('de-DE')}
               </p>
             </div>
@@ -79,7 +79,7 @@ export default function MediaApproval({ onChanged }: { onChanged: () => void }) 
                       key={p}
                       type="button"
                       onClick={() => setReason(p)}
-                      className="min-h-[36px] rounded-full border border-[#1B4332]/20 px-3 text-xs font-medium text-[#1B4332] hover:bg-[#F5F5F0]"
+                      className="min-h-[36px] rounded-full border border-deep-green/20 px-3 text-xs font-medium text-deep-green hover:bg-mint"
                     >
                       {p}
                     </button>
@@ -90,18 +90,18 @@ export default function MediaApproval({ onChanged }: { onChanged: () => void }) 
                   onChange={(e) => setReason(e.target.value)}
                   maxLength={300}
                   placeholder="Grund der Ablehnung (Pflicht)"
-                  className="w-full rounded-lg border border-[#1B4332]/20 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-deep-green/20 px-3 py-2 text-sm"
                 />
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     disabled={!reason.trim() || busyId === item.id}
                     onClick={() => reject(item.id)}
-                    className="min-h-[44px] rounded-lg bg-[#E85D5D] px-4 text-sm font-semibold text-[#FFFFFF] disabled:opacity-40"
+                    className="min-h-[44px] rounded-lg bg-danger px-4 text-sm font-semibold text-white disabled:opacity-40"
                   >
                     Ablehnen bestätigen
                   </button>
-                  <button type="button" onClick={() => setRejecting(null)} className="min-h-[44px] px-3 text-sm text-[#4B5563] underline">
+                  <button type="button" onClick={() => setRejecting(null)} className="min-h-[44px] px-3 text-sm text-deep-green/75 underline">
                     Abbrechen
                   </button>
                 </div>
@@ -112,7 +112,7 @@ export default function MediaApproval({ onChanged }: { onChanged: () => void }) 
                   type="button"
                   disabled={busyId === item.id}
                   onClick={() => approve(item.id)}
-                  className="min-h-[44px] rounded-lg bg-[#1A4D2E] px-4 text-sm font-semibold text-[#FFFFFF] disabled:opacity-40"
+                  className="min-h-[44px] rounded-lg bg-deep-green px-4 text-sm font-semibold text-white disabled:opacity-40"
                 >
                   Freigeben
                 </button>
@@ -123,7 +123,7 @@ export default function MediaApproval({ onChanged }: { onChanged: () => void }) 
                     setRejecting(item.id)
                     setReason('')
                   }}
-                  className="min-h-[44px] rounded-lg border border-[#E85D5D] px-4 text-sm font-semibold text-[#E85D5D] disabled:opacity-40"
+                  className="min-h-[44px] rounded-lg border border-danger px-4 text-sm font-semibold text-danger disabled:opacity-40"
                 >
                   Ablehnen
                 </button>
@@ -131,7 +131,7 @@ export default function MediaApproval({ onChanged }: { onChanged: () => void }) 
                   type="button"
                   disabled={busyId === item.id}
                   onClick={() => remove(item.id)}
-                  className="min-h-[44px] px-3 text-sm text-[#4B5563] underline disabled:opacity-40"
+                  className="min-h-[44px] px-3 text-sm text-deep-green/75 underline disabled:opacity-40"
                 >
                   Löschen
                 </button>

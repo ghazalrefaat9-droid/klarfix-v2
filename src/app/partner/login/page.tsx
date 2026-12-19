@@ -8,7 +8,7 @@ import { useLang } from '@/components/LanguageProvider'
 import { WELCOME_FLAG } from '@/components/partner/WelcomeSplash'
 
 const inputClass =
-  'w-full rounded-lg border border-primary/20 bg-card px-3 py-2 text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30'
+  'w-full rounded-lg border border-primary/20 bg-card px-3 py-2 text-primary focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal'
 
 export default function PartnerLoginPage() {
   const router = useRouter()
@@ -81,11 +81,11 @@ export default function PartnerLoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-primary py-3 font-semibold text-card hover:bg-primary-hover disabled:opacity-50"
+          className="w-full rounded-lg bg-cta py-3 font-semibold text-white hover:bg-cta-hover disabled:opacity-50"
         >
           {loading ? t('Prüfe…', 'جارٍ التحقق…', 'Checking…') : t('Einloggen', 'تسجيل الدخول', 'Log in')}
         </button>
-        <Link href="/partner/passwort-vergessen" className="block text-center text-sm text-primary hover:underline">
+        <Link href="/partner/passwort-vergessen" className="block text-center text-sm text-teal hover:text-teal-hover hover:underline">
           {t('Passwort vergessen?', 'نسيت كلمة المرور؟', 'Forgot password?')}
         </Link>
       </form>

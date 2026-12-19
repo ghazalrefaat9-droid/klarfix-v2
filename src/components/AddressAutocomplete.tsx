@@ -221,7 +221,7 @@ export default function AddressAutocomplete({
         <MapPin
           size={16}
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-1/2 mt-0.5 -translate-y-1/2 text-primary/60"
+          className="pointer-events-none absolute left-3 top-1/2 mt-0.5 -translate-y-1/2 text-primary/75"
         />
         <input
           ref={inputRef}
@@ -275,7 +275,7 @@ export default function AddressAutocomplete({
                 i === activeIndex ? 'bg-primary/10' : ''
               }`}
             >
-              <MapPin size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-primary/50" />
+              <MapPin size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-primary/75" />
               <span>{s.label}</span>
             </li>
           ))}

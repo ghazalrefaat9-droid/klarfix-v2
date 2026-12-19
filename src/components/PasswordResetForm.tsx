@@ -7,7 +7,7 @@ import PasswordInput from '@/components/PasswordInput'
 import { useLang } from '@/components/LanguageProvider'
 
 const inputClass =
-  'w-full rounded-lg border border-primary/20 bg-card px-3 py-2 text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30'
+  'w-full rounded-lg border border-primary/20 bg-card px-3 py-2 text-primary focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal'
 
 type Props = {
   accountType: 'partner' | 'admin'
@@ -159,7 +159,7 @@ function ResetForm({ accountType, loginHref }: Props) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-primary py-3 font-semibold text-card hover:bg-primary-hover disabled:opacity-50"
+            className="w-full rounded-lg bg-cta py-3 font-semibold text-white hover:bg-cta-hover disabled:opacity-50"
           >
             {loading ? t('Sende Code…', 'جارٍ إرسال الرمز…', 'Sending code…') : t('Code senden', 'إرسال الرمز', 'Send code')}
           </button>
@@ -220,7 +220,7 @@ function ResetForm({ accountType, loginHref }: Props) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-primary py-3 font-semibold text-card hover:bg-primary-hover disabled:opacity-50"
+            className="w-full rounded-lg bg-cta py-3 font-semibold text-white hover:bg-cta-hover disabled:opacity-50"
           >
             {loading ? t('Speichere…', 'جارٍ الحفظ…', 'Saving…') : t('Passwort speichern', 'حفظ كلمة المرور', 'Save password')}
           </button>
@@ -230,7 +230,7 @@ function ResetForm({ accountType, loginHref }: Props) {
               setStep('email')
               setError('')
             }}
-            className="w-full text-sm text-primary/70 hover:underline"
+            className="w-full text-sm text-teal hover:text-teal-hover hover:underline"
           >
             {t('Keinen Code erhalten? Erneut anfordern', 'لم يصلك الرمز؟ اطلبه مرة أخرى', "Didn't get a code? Request again")}
           </button>
@@ -244,7 +244,7 @@ function ResetForm({ accountType, loginHref }: Props) {
           </p>
           <Link
             href={loginHref}
-            className="inline-block rounded-lg bg-primary px-6 py-3 font-semibold text-card hover:bg-primary-hover"
+            className="inline-block rounded-lg bg-cta px-6 py-3 font-semibold text-white hover:bg-cta-hover"
           >
             {t('Zum Login', 'إلى تسجيل الدخول', 'Go to login')}
           </Link>

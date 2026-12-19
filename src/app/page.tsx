@@ -8,11 +8,10 @@ import { useLang } from '@/components/LanguageProvider'
 import AlleReinigungsartenCompact from '@/components/AlleReinigungsartenCompact'
 import { BRAND } from '@/lib/brand'
 
-// "So funktioniert es": green -> orange -> dark green (KlarFix primary).
+// "So funktioniert es": white cards with teal step icons on the peach section.
 const STEPS = [
   {
     icon: Send,
-    color: '#2E8B57',
     de: 'Anfrage senden',
     ar: 'أرسل طلبك',
     en: 'Send your request',
@@ -22,7 +21,6 @@ const STEPS = [
   },
   {
     icon: FileText,
-    color: '#B56B3A',
     de: 'Angebot erhalten',
     ar: 'احصل على عرض السعر',
     en: 'Receive your quote',
@@ -32,7 +30,6 @@ const STEPS = [
   },
   {
     icon: CalendarCheck,
-    color: '#1A3C2E',
     de: 'Termin bestätigen',
     ar: 'أكّد الموعد',
     en: 'Confirm the appointment',
@@ -42,12 +39,10 @@ const STEPS = [
   },
 ]
 
-// "Warum KlarFix?" – same brand tints as the service icons (light green, light orange, mint).
+// "Warum KlarFix?" – teal icons on mint circles, like the service icons.
 const TRUST = [
   {
     icon: ShieldCheck,
-    circle: '#DFF0E3',
-    color: '#1A3C2E',
     hl: false,
     de: 'Geprüfte Partner',
     ar: 'شركاء معتمدون',
@@ -58,8 +53,6 @@ const TRUST = [
   },
   {
     icon: ReceiptEuro,
-    circle: '#F5D6C0',
-    color: '#C67A4A',
     hl: true,
     de: 'Festpreis ohne Überraschungen',
     ar: 'سعر ثابت بدون مفاجآت',
@@ -70,8 +63,6 @@ const TRUST = [
   },
   {
     icon: CalendarX,
-    circle: '#F7E8C0',
-    color: '#B98A2F',
     hl: true,
     de: 'Kostenlos stornieren per E-Mail bis 24h vorher',
     ar: 'إلغاء مجاني عبر الإيميل حتى قبل 24 ساعة',
@@ -92,10 +83,10 @@ const HERO_POINTS = [
 // Pointed down-chevron (M0 0 L10 10 L20 0): miter tip, round arm ends, stroke stays 1.6px at any size.
 function PointedChevron({ width, height, className }: { width: number; height: number; className?: string }) {
   return (
-    <svg width={width} height={height} viewBox="-2 -2 24 14" preserveAspectRatio="none" className={className} fill="none">
+    <svg width={width} height={height} viewBox="-2 -2 24 14" preserveAspectRatio="none" className={`text-teal ${className ?? ''}`} fill="none">
       <path
         d="M 0 0 L 10 10 L 20 0"
-        stroke="#C97A2E"
+        stroke="currentColor"
         strokeWidth={1.6}
         strokeLinejoin="miter"
         strokeLinecap="round"
@@ -126,19 +117,19 @@ export default function HomePage() {
 
   return (
     <main>
-      <section className="relative isolate flex min-h-[calc(100dvh-69px)] flex-col justify-center bg-[#E0EDE6] px-4 pb-16 pt-3 text-[#1A3C2E] md:block md:min-h-0 md:pb-10 md:pt-10">
+      <section className="relative isolate flex min-h-[calc(100dvh-69px)] flex-col justify-center bg-mint px-4 pb-16 pt-3 text-deep-green md:block md:min-h-0 md:pb-10 md:pt-10">
         <div className="mx-auto grid max-w-6xl items-center gap-4 md:grid-cols-2 md:gap-12">
           <div className="text-center md:text-start">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C97A2E]">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-teal">
               {t('Reinigung in Stuttgart', 'تنظيف في شتوتغارت', 'Cleaning in Stuttgart')}
             </p>
-            <h1 className="text-[38px] font-bold leading-[1.08] tracking-tight text-[#0F3D2E] md:text-5xl lg:text-6xl">
+            <h1 className="text-[38px] font-bold leading-[1.08] tracking-tight text-deep-green md:text-5xl lg:text-6xl">
               {heroA}{' '}
               {heroB && (
-                <span className="inline-block -rotate-1 rounded-[6px] bg-[#FBDDBE]/70 px-2 py-0 text-[#0F3D2E]">{heroB}</span>
+                <span className="inline-block -rotate-1 rounded-[6px] bg-peach px-2 py-0 text-deep-green">{heroB}</span>
               )}
             </h1>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-snug text-[#1A3C2E] md:mx-0 md:text-lg">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-snug text-deep-green md:mx-0 md:text-lg">
               {t(
                 'Wohnung, Büro, Fenster oder Grundreinigung – geprüfte Partner, faire Preise, schnelle Antwort.',
                 'شقق ومكاتب ونوافذ وتنظيف شامل – شركاء معتمدون وأسعار عادلة ورد سريع.',
@@ -148,15 +139,15 @@ export default function HomePage() {
             <div className="mt-4 flex flex-col items-center gap-3 md:items-start">
               <Link
                 href="/buchen"
-                style={{ color: '#FFFFFF' }}
-                className="relative z-10 inline-flex items-center justify-center rounded-full bg-[#C97A2E] px-8 py-3 text-center text-base font-bold shadow-[0_6px_16px_rgba(26,60,46,0.25)] transition-colors hover:bg-[#B36A24]"
+                style={{ color: BRAND.white }}
+                className="relative z-10 inline-flex items-center justify-center rounded-full bg-cta px-8 py-3 text-center text-base font-bold shadow-[0_6px_16px_color-mix(in_srgb,var(--color-deep-green)_25%,transparent)] transition-colors hover:bg-cta-hover"
               >
                 {t('Jetzt anfragen', 'اطلب الآن', 'Request now')}
               </Link>
-              <ul className="grid w-full grid-cols-3 gap-1 rounded-2xl bg-white p-[10px] text-[11px] font-medium text-[#1A3C2E] shadow-sm md:max-w-md">
+              <ul className="grid w-full grid-cols-3 gap-1 rounded-2xl bg-white p-[10px] text-[11px] font-medium text-deep-green shadow-sm md:max-w-md">
                 {HERO_POINTS.map((p) => (
                   <li key={p.de} className="flex items-center justify-center gap-1 leading-tight">
-                    <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} style={{ color: BRAND.green }} aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 shrink-0 text-teal" strokeWidth={3} aria-hidden="true" />
                     {t(p.de, p.ar, p.en)}
                   </li>
                 ))}
@@ -195,9 +186,9 @@ export default function HomePage() {
 
       <AlleReinigungsartenCompact />
 
-      <div className="relative isolate bg-[#E0EDE6]">
+      <div className="relative isolate bg-peach">
       <section className="mx-auto max-w-2xl px-4 py-[74px]">
-        <h2 className="text-center text-3xl font-bold text-[#1A3C2E]">
+        <h2 className="text-center text-3xl font-bold text-deep-green">
           {t('So funktioniert es', 'كيف تعمل الخدمة', 'How it works')}
         </h2>
         <ol className="mt-10 space-y-4">
@@ -206,14 +197,13 @@ export default function HomePage() {
             return (
               <li
                 key={step.de}
-                style={{ backgroundColor: step.color }}
-                className="flex items-center justify-between gap-4 rounded-[20px] p-5 text-[#FFFFFF] sm:p-6"
+                className="flex items-center justify-between gap-4 rounded-[20px] bg-white p-5 text-deep-green shadow-sm sm:p-6"
               >
                 <div className="min-w-0">
                   <h3 className="text-lg font-bold sm:text-xl">{t(step.de, step.ar, step.en)}</h3>
-                  <p className="mt-1 text-sm text-[#FFFFFF] sm:text-base">{t(step.subDe, step.subAr, step.subEn)}</p>
+                  <p className="mt-1 text-sm text-deep-green sm:text-base">{t(step.subDe, step.subAr, step.subEn)}</p>
                 </div>
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#FFFFFF] sm:h-16 sm:w-16" style={{ color: step.color }}>
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-mint text-teal sm:h-16 sm:w-16">
                   <Icon className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
                 </span>
               </li>
@@ -223,7 +213,7 @@ export default function HomePage() {
         <div className="mt-8 text-center">
           <Link
             href="/buchen"
-            className="inline-flex items-center gap-2 rounded-full bg-[#C97A2E] px-11 py-[1.1rem] text-xl font-bold text-[#FFFFFF] shadow-[0_6px_16px_rgba(26,60,46,0.25)] transition-colors hover:bg-[#B36A24] md:text-lg"
+            className="inline-flex items-center gap-2 rounded-full bg-cta px-11 py-[1.1rem] text-xl font-bold text-white shadow-[0_6px_16px_color-mix(in_srgb,var(--color-deep-green)_25%,transparent)] transition-colors hover:bg-cta-hover md:text-lg"
           >
             {t('Jetzt anfragen', 'اطلب الآن', 'Request now')}
             <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
@@ -232,19 +222,16 @@ export default function HomePage() {
       </section>
       </div>
 
-      <section className="relative isolate bg-[#FFFFFF] px-4 pb-[66px]       pt-[58px]">        <div className="mx-auto max-w-5xl">
-            <h2 className="text-center text-3xl font-bold text-[#1A3C2E]">
+      <section className="relative isolate bg-white px-4 pb-[66px]       pt-[58px]">        <div className="mx-auto max-w-5xl">
+            <h2 className="text-center text-3xl font-bold text-deep-green">
             {t('Warum KlarFix?', 'لماذا KlarFix؟', 'Why KlarFix?')}
           </h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {TRUST.map((item) => {
               const Icon = item.icon
               return (
-                <li key={item.de} className="flex items-center gap-4 rounded-2xl border border-[#D6E4D9] bg-[#FFFFFF] p-5 shadow-[0_2px_8px_rgba(26,60,46,0.06)] sm:flex-col sm:text-center">
-                  <span
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full"
-                    style={{ backgroundColor: item.circle, color: item.color }}
-                  >
+                <li key={item.de} className="flex items-center gap-4 rounded-2xl border border-line bg-white p-5 shadow-[0_2px_8px_color-mix(in_srgb,var(--color-deep-green)_6%,transparent)] sm:flex-col sm:text-center">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mint text-teal">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -252,10 +239,10 @@ export default function HomePage() {
                       const title = t(item.de, item.ar, item.en)
                       const sp = title.indexOf(' ')
                       return (
-                        <p className="font-bold text-[#1A3C2E]">
+                        <p className="font-bold text-deep-green">
                           {item.hl && sp > 0 ? (
                             <>
-                              <span className="text-[#C67A4A]">{title.slice(0, sp)}</span>
+                              <span className="text-teal">{title.slice(0, sp)}</span>
                               {title.slice(sp)}
                             </>
                           ) : (
@@ -264,7 +251,7 @@ export default function HomePage() {
                         </p>
                       )
                     })()}
-                    <p className="mt-1 text-sm text-[#2F4A3A]">{t(item.subDe, item.subAr, item.subEn)}</p>
+                    <p className="mt-1 text-sm text-deep-green">{t(item.subDe, item.subAr, item.subEn)}</p>
                   </div>
                 </li>
               )
